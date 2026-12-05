@@ -351,9 +351,9 @@ details.rv summary{cursor:pointer;font-weight:700;color:#2055b0}
 <button class="reveal-btn" id="rb-ex1" onclick="reveal('ex1',4)">解き方を見る (1/4)</button><div id="ex1-fin" style="display:none"><div class="point-box"><strong>🔑 解法のカギ</strong><b>一の位から</b>決める。「0を使う場合／使わない場合」で場合分け。</div><div class="abc-wrap"><div class="abc-lbl">例題の理解度は？</div><div class="abc-row"><button class="abc-btn abc-A" id="ex1-kA" onclick="setMark('ex1-k','A')">A<span>わかった</span></button><button class="abc-btn abc-B" id="ex1-kB" onclick="setMark('ex1-k','B')">B<span>もう一度読む</span></button><button class="abc-btn abc-C" id="ex1-kC" onclick="setMark('ex1-k','C')">C<span>わからない</span></button></div></div></div></div></div>
 <button class="next-page-btn pr" onclick="switchTab('pr')">類題（演習問題）へ進む →</button>
 </div>
-<div class="page" id="page-pr"><div class="page-hdr"><div class="page-hdr-icon icon-pr">演</div><div class="page-hdr-body"><div class="page-hdr-title">類題・演習問題（全3問）</div><div class="page-hdr-desc">困ったら「ヒント1→2→3」の順に押すと、少しずつ考え方が見えてきます。</div></div></div>
-<div class="prog-wrap"><div class="pb-w"><div class="pb pb-pr" id="pbpr" style="width:0%"></div></div><div class="pb-txt" id="pbpr-t">0 / 3</div></div>
-<div class="prob-n"><div class="n n-pr">1</div><span>演習問題 1 / 3</span></div>
+<div class="page" id="page-pr"><div class="page-hdr"><div class="page-hdr-icon icon-pr">演</div><div class="page-hdr-body"><div class="page-hdr-title">類題・演習問題（全6問）</div><div class="page-hdr-desc">困ったら「ヒント1→2→3」の順に押すと、少しずつ考え方が見えてきます。</div></div></div>
+<div class="prog-wrap"><div class="pb-w"><div class="pb pb-pr" id="pbpr" style="width:0%"></div></div><div class="pb-txt" id="pbpr-t">0 / 6</div></div>
+<div class="prob-n"><div class="n n-pr">1</div><span>演習問題 1 / 6</span></div>
 <div class="card" id="card-q1"><div class="clabel pr">演習問題</div>
 <div class="q-text">0、1、2、3、4、5の数字が1つずつ書かれた6枚のカードから3枚を選び、1列に並べて3けたの整数をつくる。0を百の位に使うことはできない。整数は全部で何通りできるか。</div>
 <div class="hint-row"><button class="hint-btn" id="hb-q1-1" onclick="hint('q1',1)">💡 ヒント1</button><button class="hint-btn" id="hb-q1-2" disabled onclick="hint('q1',2)">💡 ヒント2</button><button class="hint-btn" id="hb-q1-3" disabled onclick="hint('q1',3)">💡 ヒント3</button><button class="later-btn" id="lb-q1" onclick="later('q1')">🔖 あとで復習</button></div>
@@ -374,7 +374,7 @@ details.rv summary{cursor:pointer;font-weight:700;color:#2055b0}
 <button class="reveal-btn" id="rb-q1" onclick="reveal('q1',4)">次のSTEPを見る (2/4)</button>
 </div>
 <hr class="prob-divider">
-<div class="prob-n"><div class="n n-pr">2</div><span>演習問題 2 / 3</span></div>
+<div class="prob-n"><div class="n n-pr">2</div><span>演習問題 2 / 6</span></div>
 <div class="card" id="card-q2"><div class="clabel pr">演習問題</div>
 <div class="q-text">コインを6回続けて投げる。表がちょうど2回だけ出る出方は何通りあるか。</div>
 <div class="hint-row"><button class="hint-btn" id="hb-q2-1" onclick="hint('q2',1)">💡 ヒント1</button><button class="hint-btn" id="hb-q2-2" disabled onclick="hint('q2',2)">💡 ヒント2</button><button class="hint-btn" id="hb-q2-3" disabled onclick="hint('q2',3)">💡 ヒント3</button><button class="later-btn" id="lb-q2" onclick="later('q2')">🔖 あとで復習</button></div>
@@ -394,7 +394,7 @@ details.rv summary{cursor:pointer;font-weight:700;color:#2055b0}
 <button class="reveal-btn" id="rb-q2" onclick="reveal('q2',3)">次のSTEPを見る (2/3)</button>
 </div>
 <hr class="prob-divider">
-<div class="prob-n"><div class="n n-pr">3</div><span>演習問題 3 / 3</span></div>
+<div class="prob-n"><div class="n n-pr">3</div><span>演習問題 3 / 6</span></div>
 <div class="card" id="card-q3"><div class="clabel pr">演習問題</div>
 <div class="q-text">大小2つのサイコロを同時に投げる。出た目の和が7以上になる目の出方は何通りあるか。</div>
 <div class="hint-row"><button class="hint-btn" id="hb-q3-1" onclick="hint('q3',1)">💡 ヒント1</button><button class="hint-btn" id="hb-q3-2" disabled onclick="hint('q3',2)">💡 ヒント2</button><button class="hint-btn" id="hb-q3-3" disabled onclick="hint('q3',3)">💡 ヒント3</button><button class="later-btn" id="lb-q3" onclick="later('q3')">🔖 あとで復習</button></div>
@@ -414,12 +414,72 @@ details.rv summary{cursor:pointer;font-weight:700;color:#2055b0}
 <button class="reveal-btn" id="rb-q3" onclick="reveal('q3',3)">次のSTEPを見る (2/3)</button>
 </div>
 <hr class="prob-divider">
+<div class="prob-n"><div class="n n-pr">4</div><span>演習問題 4 / 6</span></div>
+<div class="card" id="card-q4"><div class="clabel pr">演習問題</div>
+<div class="q-text">1、2、3、4、5の数字が1つずつ書かれた5枚のカードから3枚を選び、1列に並べて3けたの整数をつくる。奇数は何通りできるか。</div>
+<div class="hint-row"><button class="hint-btn" id="hb-q4-1" onclick="hint('q4',1)">💡 ヒント1</button><button class="hint-btn" id="hb-q4-2" disabled onclick="hint('q4',2)">💡 ヒント2</button><button class="hint-btn" id="hb-q4-3" disabled onclick="hint('q4',3)">💡 ヒント3</button><button class="later-btn" id="lb-q4" onclick="later('q4')">🔖 あとで復習</button></div>
+<div class="hint-box" id="hint-q4-1"><b>ヒント1</b>奇数になるのは、一の位が奇数（1、3、5）のときです。</div>
+<div class="hint-box" id="hint-q4-2"><b>ヒント2</b>条件の強い一の位から決めます。</div>
+<div class="hint-box" id="hint-q4-3"><b>ヒント3</b>一の位を決めたあと、百の位と十の位を、のこり4枚から順に選びます。</div>
+<div class="timer-wrap"><div class="timer-ring"><svg viewBox="0 0 48 48"><circle class="tbg" cx="24" cy="24" r="20"/><circle class="tfg" id="ring-q4" cx="24" cy="24" r="20"/></svg><div class="tcenter" id="t-q4">120</div></div><div class="timer-msg" id="tmsg-q4"><span class="goal">目標 2分</span> で解いてみましょう</div></div>
+<div class="choices" id="ch-q4"><button class="ch" onclick="ans('q4',0,1)"><span class="cnum">A</span>24通り</button><button class="ch" onclick="ans('q4',1,1)"><span class="cnum">B</span>36通り</button><button class="ch" onclick="ans('q4',2,1)"><span class="cnum">C</span>48通り</button><button class="ch" onclick="ans('q4',3,1)"><span class="cnum">D</span>60通り</button></div>
+<div class="fb-ok" id="fb-ok-q4"><span class="fb-icon">⭕</span><span class="fb-text">正解です！<span class="fb-sub">解説でやり方を確認しましょう</span></span></div>
+<div class="fb-ng" id="fb-ng-q4"><span class="fb-icon">❌</span><span class="fb-text">おしい！正解は B です<span class="fb-sub">解説を読んでからもう一度挑戦できます</span></span><button class="reset-btn" onclick="resetQ('q4')">もう一度</button></div>
+<div id="q4-res" style="display:none"><div class="point-box"><strong>🔑 解法のカギ</strong>偶数・奇数・5の倍数は<b>一の位から</b>決める。</div><div class="abc-wrap"><div class="abc-lbl">この問題の理解度は？</div><div class="abc-row"><button class="abc-btn abc-A" id="q4-mA" onclick="setMark('q4-m','A')">A<span>わかった</span></button><button class="abc-btn abc-B" id="q4-mB" onclick="setMark('q4-m','B')">B<span>復習する</span></button><button class="abc-btn abc-C" id="q4-mC" onclick="setMark('q4-m','C')">C<span>くり返す</span></button></div></div></div></div>
+<div class="connector" id="cn-q4"><div class="connector-line"></div><div class="connector-arrow"></div></div>
+<div class="card kai-card" id="kai-q4"><div class="clabel kai">解説</div>
+<div class="exp-box" id="q4-s0" style="display:block"><h4>STEP 1　奇数の条件</h4><p>3けたの整数が奇数になるのは、<b>一の位が奇数</b>のときです。使えるカードの奇数は 1、3、5 の<b>3枚</b>。</p></div>
+<div class="exp-box blue" id="q4-s1" style="display:none"><h4>STEP 2　一の位から決める</h4><p>一の位は <b>3通り</b>。のこりは4枚。百の位は4通り、十の位は3通り。</p></div>
+<div class="exp-box amber" id="q4-s2" style="display:none"><h4>STEP 3　かけ算する</h4><p>3×4×3＝<b>36通り</b>。<br>答えは <span class="hl-t">36通り</span> です。</p></div>
+<button class="reveal-btn" id="rb-q4" onclick="reveal('q4',3)">次のSTEPを見る (2/3)</button>
+</div>
+<hr class="prob-divider">
+<div class="prob-n"><div class="n n-pr">5</div><span>演習問題 5 / 6</span></div>
+<div class="card" id="card-q5"><div class="clabel pr">演習問題</div>
+<div class="q-text">コインを4回続けて投げる。裏が少なくとも1回出る出方は何通りあるか。</div>
+<div class="hint-row"><button class="hint-btn" id="hb-q5-1" onclick="hint('q5',1)">💡 ヒント1</button><button class="hint-btn" id="hb-q5-2" disabled onclick="hint('q5',2)">💡 ヒント2</button><button class="hint-btn" id="hb-q5-3" disabled onclick="hint('q5',3)">💡 ヒント3</button><button class="later-btn" id="lb-q5" onclick="later('q5')">🔖 あとで復習</button></div>
+<div class="hint-box" id="hint-q5-1"><b>ヒント1</b>「少なくとも1回」なので、余事象を使います。</div>
+<div class="hint-box" id="hint-q5-2"><b>ヒント2</b>反対は「裏が1回も出ない（4回とも表）」です。</div>
+<div class="hint-box" id="hint-q5-3"><b>ヒント3</b>全部の出方は、1回ごとに2通りなので 2×2×2×2 です。</div>
+<div class="timer-wrap"><div class="timer-ring"><svg viewBox="0 0 48 48"><circle class="tbg" cx="24" cy="24" r="20"/><circle class="tfg" id="ring-q5" cx="24" cy="24" r="20"/></svg><div class="tcenter" id="t-q5">120</div></div><div class="timer-msg" id="tmsg-q5"><span class="goal">目標 2分</span> で解いてみましょう</div></div>
+<div class="choices" id="ch-q5"><button class="ch" onclick="ans('q5',0,2)"><span class="cnum">A</span>8通り</button><button class="ch" onclick="ans('q5',1,2)"><span class="cnum">B</span>14通り</button><button class="ch" onclick="ans('q5',2,2)"><span class="cnum">C</span>15通り</button><button class="ch" onclick="ans('q5',3,2)"><span class="cnum">D</span>16通り</button></div>
+<div class="fb-ok" id="fb-ok-q5"><span class="fb-icon">⭕</span><span class="fb-text">正解です！<span class="fb-sub">解説でやり方を確認しましょう</span></span></div>
+<div class="fb-ng" id="fb-ng-q5"><span class="fb-icon">❌</span><span class="fb-text">おしい！正解は C です<span class="fb-sub">解説を読んでからもう一度挑戦できます</span></span><button class="reset-btn" onclick="resetQ('q5')">もう一度</button></div>
+<div id="q5-res" style="display:none"><div class="point-box"><strong>🔑 解法のカギ</strong>「少なくとも」→ <b>全部 − 反対</b>。コインn回の全部は 2ⁿ。</div><div class="abc-wrap"><div class="abc-lbl">この問題の理解度は？</div><div class="abc-row"><button class="abc-btn abc-A" id="q5-mA" onclick="setMark('q5-m','A')">A<span>わかった</span></button><button class="abc-btn abc-B" id="q5-mB" onclick="setMark('q5-m','B')">B<span>復習する</span></button><button class="abc-btn abc-C" id="q5-mC" onclick="setMark('q5-m','C')">C<span>くり返す</span></button></div></div></div></div>
+<div class="connector" id="cn-q5"><div class="connector-line"></div><div class="connector-arrow"></div></div>
+<div class="card kai-card" id="kai-q5"><div class="clabel kai">解説</div>
+<div class="exp-box" id="q5-s0" style="display:block"><h4>STEP 1　全部の出方</h4><p>コインは1回ごとに表・裏の2通り。4回なので 2×2×2×2＝<b>16通り</b>。</p></div>
+<div class="exp-box blue" id="q5-s1" style="display:none"><h4>STEP 2　反対の出方</h4><p>「裏が少なくとも1回」の反対は「裏が0回」＝<b>4回とも表</b>の1通りだけ。</p></div>
+<div class="exp-box amber" id="q5-s2" style="display:none"><h4>STEP 3　引き算する</h4><p>16−1＝<b>15通り</b>。<br>答えは <span class="hl-t">15通り</span> です。</p></div>
+<button class="reveal-btn" id="rb-q5" onclick="reveal('q5',3)">次のSTEPを見る (2/3)</button>
+</div>
+<hr class="prob-divider">
+<div class="prob-n"><div class="n n-pr">6</div><span>演習問題 6 / 6</span></div>
+<div class="card" id="card-q6"><div class="clabel pr">演習問題</div>
+<div class="q-text">大小2つのサイコロを同時に投げる。出た目の積が12になる出方は何通りあるか。</div>
+<div class="hint-row"><button class="hint-btn" id="hb-q6-1" onclick="hint('q6',1)">💡 ヒント1</button><button class="hint-btn" id="hb-q6-2" disabled onclick="hint('q6',2)">💡 ヒント2</button><button class="hint-btn" id="hb-q6-3" disabled onclick="hint('q6',3)">💡 ヒント3</button><button class="later-btn" id="lb-q6" onclick="later('q6')">🔖 あとで復習</button></div>
+<div class="hint-box" id="hint-q6-1"><b>ヒント1</b>積が12になる2つの数の組を探します。サイコロの目は1〜6です。</div>
+<div class="hint-box" id="hint-q6-2"><b>ヒント2</b>12＝2×6＝3×4＝（1×12は使えません）。</div>
+<div class="hint-box" id="hint-q6-3"><b>ヒント3</b>大小で区別するので、順番ちがいも別の出方です。</div>
+<div class="timer-wrap"><div class="timer-ring"><svg viewBox="0 0 48 48"><circle class="tbg" cx="24" cy="24" r="20"/><circle class="tfg" id="ring-q6" cx="24" cy="24" r="20"/></svg><div class="tcenter" id="t-q6">150</div></div><div class="timer-msg" id="tmsg-q6"><span class="goal">目標 2分30秒</span> で解いてみましょう</div></div>
+<div class="choices" id="ch-q6"><button class="ch" onclick="ans('q6',0,2)"><span class="cnum">A</span>2通り</button><button class="ch" onclick="ans('q6',1,2)"><span class="cnum">B</span>3通り</button><button class="ch" onclick="ans('q6',2,2)"><span class="cnum">C</span>4通り</button><button class="ch" onclick="ans('q6',3,2)"><span class="cnum">D</span>6通り</button></div>
+<div class="fb-ok" id="fb-ok-q6"><span class="fb-icon">⭕</span><span class="fb-text">正解です！<span class="fb-sub">解説でやり方を確認しましょう</span></span></div>
+<div class="fb-ng" id="fb-ng-q6"><span class="fb-icon">❌</span><span class="fb-text">おしい！正解は C です<span class="fb-sub">解説を読んでからもう一度挑戦できます</span></span><button class="reset-btn" onclick="resetQ('q6')">もう一度</button></div>
+<div id="q6-res" style="display:none"><div class="point-box"><strong>🔑 解法のカギ</strong>積が○になる組を<b>書き出す</b>。サイコロが大小で区別できるなら、<b>順番ちがいも別に数える</b>。</div><div class="abc-wrap"><div class="abc-lbl">この問題の理解度は？</div><div class="abc-row"><button class="abc-btn abc-A" id="q6-mA" onclick="setMark('q6-m','A')">A<span>わかった</span></button><button class="abc-btn abc-B" id="q6-mB" onclick="setMark('q6-m','B')">B<span>復習する</span></button><button class="abc-btn abc-C" id="q6-mC" onclick="setMark('q6-m','C')">C<span>くり返す</span></button></div></div></div></div>
+<div class="connector" id="cn-q6"><div class="connector-line"></div><div class="connector-arrow"></div></div>
+<div class="card kai-card" id="kai-q6"><div class="clabel kai">解説</div>
+<div class="exp-box" id="q6-s0" style="display:block"><h4>STEP 1　積が12になる組を探す</h4><p>目は1〜6なので、12の約数のうち6以下のものを使います。1×12は×。<b>2×6、3×4、4×3、6×2</b> の組が候補です。</p></div>
+<div class="exp-box blue" id="q6-s1" style="display:none"><h4>STEP 2　大小を区別して数える</h4><p>(大,小)＝(2,6)、(6,2)、(3,4)、(4,3)。2と6、3と4は、大小を入れかえた別の出方なので、それぞれ2通りずつです。</p></div>
+<div class="exp-box amber" id="q6-s2" style="display:none"><h4>STEP 3　足して答えを出す</h4><p>2＋2＝<b>4通り</b>。<br>答えは <span class="hl-t">4通り</span> です。</p></div>
+<button class="reveal-btn" id="rb-q6" onclick="reveal('q6',3)">次のSTEPを見る (2/3)</button>
+</div>
+<hr class="prob-divider">
 <div id="done-pr" class="teal-box" style="display:none;text-align:center"><strong>✅ 演習問題 完了！</strong><span class="sc"></span><br>確認問題に挑戦しましょう。</div>
 <button class="next-page-btn cf" onclick="switchTab('cf')">確認問題へ進む →</button>
 </div>
-<div class="page" id="page-cf"><div class="page-hdr"><div class="page-hdr-icon icon-cf">確</div><div class="page-hdr-body"><div class="page-hdr-title">確認問題（全2問）</div><div class="page-hdr-desc">ここまでの総まとめ。少しむずかしい問題も入っています。</div></div></div>
-<div class="prog-wrap"><div class="pb-w"><div class="pb pb-cf" id="pbcf" style="width:0%"></div></div><div class="pb-txt" id="pbcf-t">0 / 2</div></div>
-<div class="prob-n"><div class="n n-cf">1</div><span>確認問題 1 / 2</span></div>
+<div class="page" id="page-cf"><div class="page-hdr"><div class="page-hdr-icon icon-cf">確</div><div class="page-hdr-body"><div class="page-hdr-title">確認問題（全4問）</div><div class="page-hdr-desc">ここまでの総まとめ。少しむずかしい問題も入っています。</div></div></div>
+<div class="prog-wrap"><div class="pb-w"><div class="pb pb-cf" id="pbcf" style="width:0%"></div></div><div class="pb-txt" id="pbcf-t">0 / 4</div></div>
+<div class="prob-n"><div class="n n-cf">1</div><span>確認問題 1 / 4</span></div>
 <div class="card" id="card-qc1"><div class="clabel cf">確認問題</div>
 <div class="q-text">コインを5回続けて投げる。表が3回以上出る出方は何通りあるか。</div>
 <div class="hint-row"><button class="hint-btn" id="hb-qc1-1" onclick="hint('qc1',1)">💡 ヒント1</button><button class="hint-btn" id="hb-qc1-2" disabled onclick="hint('qc1',2)">💡 ヒント2</button><button class="hint-btn" id="hb-qc1-3" disabled onclick="hint('qc1',3)">💡 ヒント3</button><button class="later-btn" id="lb-qc1" onclick="later('qc1')">🔖 あとで復習</button></div>
@@ -439,7 +499,7 @@ details.rv summary{cursor:pointer;font-weight:700;color:#2055b0}
 <button class="reveal-btn" id="rb-qc1" onclick="reveal('qc1',3)">次のSTEPを見る (2/3)</button>
 </div>
 <hr class="prob-divider">
-<div class="prob-n"><div class="n n-cf">2</div><span>確認問題 2 / 2</span></div>
+<div class="prob-n"><div class="n n-cf">2</div><span>確認問題 2 / 4</span></div>
 <div class="card" id="card-qc2"><div class="clabel cf">確認問題</div>
 <div class="q-text">0、1、2、3、4、5の数字が1つずつ書かれた6枚のカードから3枚を選び、1列に並べて3けたの整数をつくる。0を百の位に使うことはできない。5の倍数は何通りできるか。</div>
 <div class="hint-row"><button class="hint-btn" id="hb-qc2-1" onclick="hint('qc2',1)">💡 ヒント1</button><button class="hint-btn" id="hb-qc2-2" disabled onclick="hint('qc2',2)">💡 ヒント2</button><button class="hint-btn" id="hb-qc2-3" disabled onclick="hint('qc2',3)">💡 ヒント3</button><button class="later-btn" id="lb-qc2" onclick="later('qc2')">🔖 あとで復習</button></div>
@@ -460,6 +520,47 @@ details.rv summary{cursor:pointer;font-weight:700;color:#2055b0}
 <button class="reveal-btn" id="rb-qc2" onclick="reveal('qc2',4)">次のSTEPを見る (2/4)</button>
 </div>
 <hr class="prob-divider">
+<div class="prob-n"><div class="n n-cf">3</div><span>確認問題 3 / 4</span></div>
+<div class="card" id="card-qc3"><div class="clabel cf">確認問題</div>
+<div class="q-text">0、1、2、3、4の数字が1つずつ書かれた5枚のカードから3枚を選び、1列に並べて3けたの整数をつくる。0を百の位に使うことはできない。3の倍数は何通りできるか。</div>
+<div class="hint-row"><button class="hint-btn" id="hb-qc3-1" onclick="hint('qc3',1)">💡 ヒント1</button><button class="hint-btn" id="hb-qc3-2" disabled onclick="hint('qc3',2)">💡 ヒント2</button><button class="hint-btn" id="hb-qc3-3" disabled onclick="hint('qc3',3)">💡 ヒント3</button><button class="later-btn" id="lb-qc3" onclick="later('qc3')">🔖 あとで復習</button></div>
+<div class="hint-box" id="hint-qc3-1"><b>ヒント1</b>3の倍数は、各位の数字の和が3の倍数になるときです。</div>
+<div class="hint-box" id="hint-qc3-2"><b>ヒント2</b>3枚の組を選んで、和が3の倍数になる組を探します。</div>
+<div class="hint-box" id="hint-qc3-3"><b>ヒント3</b>0を含む組と含まない組で、並べ方の数がちがいます。</div>
+<div class="timer-wrap"><div class="timer-ring"><svg viewBox="0 0 48 48"><circle class="tbg" cx="24" cy="24" r="20"/><circle class="tfg" id="ring-qc3" cx="24" cy="24" r="20"/></svg><div class="tcenter" id="t-qc3">210</div></div><div class="timer-msg" id="tmsg-qc3"><span class="goal">目標 3分30秒</span> で解いてみましょう</div></div>
+<div class="choices" id="ch-qc3"><button class="ch" onclick="ans('qc3',0,1)"><span class="cnum">A</span>16通り</button><button class="ch" onclick="ans('qc3',1,1)"><span class="cnum">B</span>20通り</button><button class="ch" onclick="ans('qc3',2,1)"><span class="cnum">C</span>24通り</button><button class="ch" onclick="ans('qc3',3,1)"><span class="cnum">D</span>30通り</button></div>
+<div class="fb-ok" id="fb-ok-qc3"><span class="fb-icon">⭕</span><span class="fb-text">正解です！<span class="fb-sub">解説でやり方を確認しましょう</span></span></div>
+<div class="fb-ng" id="fb-ng-qc3"><span class="fb-icon">❌</span><span class="fb-text">おしい！正解は B です<span class="fb-sub">解説を読んでからもう一度挑戦できます</span></span><button class="reset-btn" onclick="resetQ('qc3')">もう一度</button></div>
+<div id="qc3-res" style="display:none"><div class="point-box"><strong>🔑 解法のカギ</strong>3の倍数 ＝ <b>各位の数字の和が3の倍数</b>。まず「3枚の組」を書き出す。</div><div class="abc-wrap"><div class="abc-lbl">この問題の理解度は？</div><div class="abc-row"><button class="abc-btn abc-A" id="qc3-mA" onclick="setMark('qc3-m','A')">A<span>わかった</span></button><button class="abc-btn abc-B" id="qc3-mB" onclick="setMark('qc3-m','B')">B<span>復習する</span></button><button class="abc-btn abc-C" id="qc3-mC" onclick="setMark('qc3-m','C')">C<span>くり返す</span></button></div></div></div></div>
+<div class="connector" id="cn-qc3"><div class="connector-line"></div><div class="connector-arrow"></div></div>
+<div class="card kai-card" id="kai-qc3"><div class="clabel kai">解説</div>
+<div class="exp-box" id="qc3-s0" style="display:block"><h4>STEP 1　3の倍数の見分け方</h4><p>3の倍数は、<b>各位の数字をたした和が3の倍数</b>になります。0〜4から3枚を選ぶ組のうち、和が3の倍数（3、6、9）になるものを探します。</p></div>
+<div class="exp-box blue" id="qc3-s1" style="display:none"><h4>STEP 2　和が3の倍数になる3枚の組</h4><p><table class="kansan-table"><tr><th>3枚の組</th><th>和</th></tr><tr><td>0、1、2</td><td>3</td></tr><tr><td>0、2、4</td><td>6</td></tr><tr><td>1、2、3</td><td>6</td></tr><tr><td>2、3、4</td><td>9</td></tr></table></p></div>
+<div class="exp-box amber" id="qc3-s2" style="display:none"><h4>STEP 3　それぞれの並べ方を数える</h4><p>0を含む組は、0を百の位に使えないので <b>4通り</b>（3！−2！＝6−2）。0を含まない組は <b>6通り</b>（3！）。<table class="kansan-table"><tr><th>3枚の組</th><th>並べ方</th></tr><tr><td>0、1、2</td><td>4</td></tr><tr><td>0、2、4</td><td>4</td></tr><tr><td>1、2、3</td><td>6</td></tr><tr><td>2、3、4</td><td>6</td></tr></table></p></div>
+<div class="exp-box" id="qc3-s3" style="display:none"><h4>STEP 4　足し合わせる</h4><p>合計 <b>20通り</b>。<br>答えは <span class="hl-t">20通り</span> です。</p></div>
+<button class="reveal-btn" id="rb-qc3" onclick="reveal('qc3',4)">次のSTEPを見る (2/4)</button>
+</div>
+<hr class="prob-divider">
+<div class="prob-n"><div class="n n-cf">4</div><span>確認問題 4 / 4</span></div>
+<div class="card" id="card-qc4"><div class="clabel cf">確認問題</div>
+<div class="q-text">A、B、Cの3つのサイコロを同時に投げる。3つの目の和が6になる出方は何通りあるか。サイコロは区別できるものとする。</div>
+<div class="hint-row"><button class="hint-btn" id="hb-qc4-1" onclick="hint('qc4',1)">💡 ヒント1</button><button class="hint-btn" id="hb-qc4-2" disabled onclick="hint('qc4',2)">💡 ヒント2</button><button class="hint-btn" id="hb-qc4-3" disabled onclick="hint('qc4',3)">💡 ヒント3</button><button class="later-btn" id="lb-qc4" onclick="later('qc4')">🔖 あとで復習</button></div>
+<div class="hint-box" id="hint-qc4-1"><b>ヒント1</b>和が6になる3つの目の組を、小さい順に書き出します。</div>
+<div class="hint-box" id="hint-qc4-2"><b>ヒント2</b>（1,1,4）（1,2,3）（2,2,2）の3つの組があります。</div>
+<div class="hint-box" id="hint-qc4-3"><b>ヒント3</b>サイコロが区別できるので、同じ組でも並べ方（どのサイコロがどの目か）を数えます。</div>
+<div class="timer-wrap"><div class="timer-ring"><svg viewBox="0 0 48 48"><circle class="tbg" cx="24" cy="24" r="20"/><circle class="tfg" id="ring-qc4" cx="24" cy="24" r="20"/></svg><div class="tcenter" id="t-qc4">210</div></div><div class="timer-msg" id="tmsg-qc4"><span class="goal">目標 3分30秒</span> で解いてみましょう</div></div>
+<div class="choices" id="ch-qc4"><button class="ch" onclick="ans('qc4',0,1)"><span class="cnum">A</span>6通り</button><button class="ch" onclick="ans('qc4',1,1)"><span class="cnum">B</span>10通り</button><button class="ch" onclick="ans('qc4',2,1)"><span class="cnum">C</span>12通り</button><button class="ch" onclick="ans('qc4',3,1)"><span class="cnum">D</span>15通り</button></div>
+<div class="fb-ok" id="fb-ok-qc4"><span class="fb-icon">⭕</span><span class="fb-text">正解です！<span class="fb-sub">解説でやり方を確認しましょう</span></span></div>
+<div class="fb-ng" id="fb-ng-qc4"><span class="fb-icon">❌</span><span class="fb-text">おしい！正解は B です<span class="fb-sub">解説を読んでからもう一度挑戦できます</span></span><button class="reset-btn" onclick="resetQ('qc4')">もう一度</button></div>
+<div id="qc4-res" style="display:none"><div class="point-box"><strong>🔑 解法のカギ</strong><b>組を書き出す</b> → 同じ目が何個あるかで、<b>並べ方</b>を数える。</div><div class="abc-wrap"><div class="abc-lbl">この問題の理解度は？</div><div class="abc-row"><button class="abc-btn abc-A" id="qc4-mA" onclick="setMark('qc4-m','A')">A<span>わかった</span></button><button class="abc-btn abc-B" id="qc4-mB" onclick="setMark('qc4-m','B')">B<span>復習する</span></button><button class="abc-btn abc-C" id="qc4-mC" onclick="setMark('qc4-m','C')">C<span>くり返す</span></button></div></div></div></div>
+<div class="connector" id="cn-qc4"><div class="connector-line"></div><div class="connector-arrow"></div></div>
+<div class="card kai-card" id="kai-qc4"><div class="clabel kai">解説</div>
+<div class="exp-box" id="qc4-s0" style="display:block"><h4>STEP 1　目の組を書き出す</h4><p>3つの目（1以上6以下）の和が6になる組は、小さい順に書くと、<b>(1,1,4)、(1,2,3)、(2,2,2)</b> の3つです。</p></div>
+<div class="exp-box blue" id="qc4-s1" style="display:none"><h4>STEP 2　並べ方を数える</h4><p>・(1,1,4)：同じ目が2つ。4をどのサイコロにするかで<b>3通り</b>。<br>・(1,2,3)：目がすべてちがう。3×2×1＝<b>6通り</b>。<br>・(2,2,2)：すべて同じなので<b>1通り</b>。</p></div>
+<div class="exp-box amber" id="qc4-s2" style="display:none"><h4>STEP 3　足し合わせる</h4><p>3＋6＋1＝<b>10通り</b>。<br>答えは <span class="hl-t">10通り</span> です。</p></div>
+<button class="reveal-btn" id="rb-qc4" onclick="reveal('qc4',3)">次のSTEPを見る (2/3)</button>
+</div>
+<hr class="prob-divider">
 <div id="done-cf" class="teal-box" style="display:none;text-align:center"><strong>🏆 確認問題 完了！</strong><span class="sc"></span><br>この単元をクリアしました！</div>
 <div class="unit-nav" id="unit-nav"><div class="unit-nav-row"><a class="unav-btn unav-next" href="SPI_baai_u4.html">次：場合の数④ 重複・円・応用 →</a><a class="unav-btn" style="border-color:#bcb8ae;color:#58544c;background:#fff" href="SPI_baai_index.html">単元一覧へ戻る</a></div></div>
 </div>
@@ -467,7 +568,7 @@ details.rv summary{cursor:pointer;font-weight:700;color:#2055b0}
 </main>
 <script>
 var UNIT="u3",LS='spi_baai_',COURSE='baai',UTITLE="場合の数③ カード・コイン・サイコロ",RV_FILTER=function(x){return x.u===COURSE+':'+UNIT;};
-var PR_IDS=["q1", "q2", "q3"],CF_IDS=["qc1", "qc2"],TM={"q1": 150, "q2": 120, "q3": 150, "qc1": 180, "qc2": 210},MWHY={};
+var PR_IDS=["q1", "q2", "q3", "q4", "q5", "q6"],CF_IDS=["qc1", "qc2", "qc3", "qc4"],TM={"q1": 150, "q2": 120, "q3": 150, "q4": 120, "q5": 120, "q6": 150, "qc1": 180, "qc2": 210, "qc3": 210, "qc4": 210},MWHY={};
 
 /* ===== 復習（まちがい・あとで復習）===== */
 var RVK='spi_review_v1';
