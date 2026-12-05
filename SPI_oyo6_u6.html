@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>GAMBA｜SPI グラフの領域</title>
+<title>GAMBA｜SPI グラフの領域①（直線・放物線）</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Shippori+Mincho:wght@700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>:root{--bg:#f6f4ef;--sf:#fff;--sf2:#f0ede6;--bd:#d6d2c8;--bd2:#bcb8ae;--pink:#d93652;--teal:#0d9478;--blue:#2055b0;--amber:#a86000;--tl:#e6f5f1;--bl:#eaf0fb;--al:#fdf2dd;--pl:#fde8eb;--text:#1a1814;--text2:#58544c;--text3:#98948c;--r:12px;}
 *{box-sizing:border-box;margin:0;padding:0;}
@@ -326,7 +326,7 @@ details.rv summary{cursor:pointer;font-weight:700;color:#2055b0}
 .review-link .rc{margin-left:auto;font-family:'DM Mono',monospace}
 .readbox{margin:10px 0;padding:10px 14px;border-radius:10px;background:#f1f7fb;border:1px solid #b9d3e4;font-size:14.5px;line-height:1.8}.readbox .rb-h{font-weight:700;color:#1f5f86;margin:6px 0 2px}.readbox ul,.readbox ol{margin:2px 0 6px 18px;padding:0}.readbox li{margin:4px 0}.rtag{display:inline-block;font-size:12px;padding:0 8px;border-radius:10px;background:#dcebf5;color:#1f5f86;margin-left:4px}.jd-why{margin:-2px 0 10px 10px;padding:6px 10px;font-size:14px;line-height:1.8;color:#3a3a3a;border-left:3px dotted #bbb}
 </style></head><body>
-<header class="site-header"><span class="logo">GAMBA</span><span class="logo-sep">／</span><span class="logo-sub">SPI ／ グラフの領域</span></header>
+<header class="site-header"><span class="logo">GAMBA</span><span class="logo-sep">／</span><span class="logo-sub">SPI ／ グラフの領域①（直線・放物線）</span></header>
 <nav class="tab-nav">
 <button class="tab-btn active-ex" id="tab-ex" onclick="switchTab('ex')"><span class="tab-pip pip-ex">解</span>解説</button>
 <button class="tab-btn" id="tab-pr" onclick="switchTab('pr')"><span class="tab-pip pip-pr">演</span>演習<span class="tab-done" id="tabdone-pr">✓</span></button>
@@ -334,7 +334,7 @@ details.rv summary{cursor:pointer;font-weight:700;color:#2055b0}
 <button class="tab-btn" id="tab-rv" onclick="switchTab('rv')"><span class="tab-pip pip-rv">復</span>復習<span class="tab-badge" id="rvbadge"></span></button>
 </nav>
 <main>
-<div class="page active" id="page-ex"><div class="page-hdr"><div class="page-hdr-icon icon-ex">解</div><div class="page-hdr-body"><div class="page-hdr-title">⑥ グラフの領域（不等式）</div><div class="page-hdr-desc">直線・放物線の上側・下側から、不等式が表す領域を読み取ります。</div></div></div>
+<div class="page active" id="page-ex"><div class="page-hdr"><div class="page-hdr-icon icon-ex">解</div><div class="page-hdr-body"><div class="page-hdr-title">⑥ グラフの領域①（直線・放物線）</div><div class="page-hdr-desc">直線・放物線の上側・下側から、不等式が表す領域を読み取ります。</div></div></div>
 <div class="card"><div class="sec-head"><div class="sec-num">0</div>この単元の解き方（まず読もう）</div>
 <p class="body-text">グラフの領域は、<b>不等式が表す部分</b>が、<b>直線（曲線）の上側か下側か</b>を読み取る問題です。</p>
 <div class="point-box"><strong>領域の大原則</strong>y＞（式）：<b>上側</b>　　y＜（式）：<b>下側</b><br>x＞（数）：<b>右側</b>　　x＜（数）：<b>左側</b><br>放物線 y＝x² は下に出っぱった形。y＞x² は<b>内側</b>。</div>
@@ -546,12 +546,12 @@ details.rv summary{cursor:pointer;font-weight:700;color:#2055b0}
 </div>
 <hr class="prob-divider">
 <div id="done-cf" class="teal-box" style="display:none;text-align:center"><strong>🏆 確認問題 完了！</strong><span class="sc"></span><br>この単元をクリアしました！</div>
-<div class="unit-nav" id="unit-nav"><div class="unit-nav-row"><a class="unav-btn unav-next" href="SPI_oyo6_u7.html">次：条件と領域 →</a><a class="unav-btn" style="border-color:#bcb8ae;color:#58544c;background:#fff" href="SPI_oyo6_index.html">単元一覧へ戻る</a></div></div>
+<div class="unit-nav" id="unit-nav"><div class="unit-nav-row"><a class="unav-btn unav-next" href="SPI_oyo6_u7.html">次：グラフの領域②（円・二次関数と直線） →</a><a class="unav-btn" style="border-color:#bcb8ae;color:#58544c;background:#fff" href="SPI_oyo6_index.html">単元一覧へ戻る</a></div></div>
 </div>
 <div class="page" id="page-rv"><div id="rv-root"></div></div>
 </main>
 <script>
-var UNIT="u6",LS='spi_oyo6_',COURSE='oyo6',UTITLE="グラフの領域",RV_FILTER=function(x){return x.u===COURSE+':'+UNIT;};
+var UNIT="u6",LS='spi_oyo6_',COURSE='oyo6',UTITLE="グラフの領域①（直線・放物線）",RV_FILTER=function(x){return x.u===COURSE+':'+UNIT;};
 var PR_IDS=["q1", "q2", "q3", "q4", "q5", "q6"],CF_IDS=["qc1", "qc2", "qc3", "qc4"],TM={"q1": 240, "q2": 240, "q3": 270, "q4": 150, "q5": 240, "q6": 210, "qc1": 240, "qc2": 240, "qc3": 240, "qc4": 210},MWHY={};
 
 /* ===== 復習（まちがい・あとで復習）===== */
