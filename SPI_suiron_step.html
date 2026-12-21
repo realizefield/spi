@@ -52,10 +52,10 @@ main{padding:22px 0 60px}
 .imp ol{margin:0;padding-left:1.4em}
 .imp li{margin:6px 0}
 .imp li b{background:#fff;padding:0 4px;border-radius:4px}
-.metan{display:flex;gap:12px;align-items:flex-start;margin:16px 0}
-.av{flex:none;width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 50% 38%,#ffd9e6 0 34%,transparent 35%),linear-gradient(#a8327a,#e4417e);border:3px solid var(--pink);display:grid;place-items:end center;color:#fff;font-size:11px;font-weight:700;padding-bottom:4px}
-.bub{position:relative;background:var(--panel);border:2px solid var(--pink);border-radius:16px;padding:10px 14px;flex:1}
-.bub::before{content:"";position:absolute;left:-10px;top:20px;border:8px solid transparent;border-right-color:var(--pink);border-left:0}
+.metan{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin:16px 0}
+.face{display:block;width:150px;height:auto;border-radius:14px;border:3px solid var(--pink);background:#fff}
+.bub{position:relative;background:var(--panel);border:2px solid var(--pink);border-radius:16px;padding:10px 14px;align-self:stretch}
+.bub::before{content:"";position:absolute;left:60px;top:-10px;border:8px solid transparent;border-bottom-color:var(--pink);border-top:0}
 .bub .nm{font-size:13px;font-weight:700;color:var(--pink);display:block}
 .steps{display:grid;gap:14px;margin-top:20px}
 .step{background:var(--panel);border:2px solid var(--line);border-radius:18px;overflow:hidden}
@@ -312,7 +312,7 @@ function renderNav(){
 nav.innerHTML=P.map((p,i)=>`<button data-go="${p.id}" aria-current="${p.id===cur}">${i+1}. ${p.name}${S[p.id]?.fin===p.ans?'<span class="ck">✓</span>':""}</button>`).join("");
 nav.querySelector('[aria-current=true]')?.scrollIntoView({block:"nearest",inline:"nearest"});
 }
-function metan(t){return `<div class="metan"><div class="av" aria-hidden="true">めたん</div><div class="bub"><span class="nm">四国めたん</span>${t}</div></div>`}
+function metan(t){return `<div class="metan"><img class="face" src="sera-open.jpg" alt="セラ先生" width="150" height="150"><div class="bub"><span class="nm">四国めたん</span>${t}</div></div>`}
 
 function render(){
 const p=P.find(x=>x.id===cur),s=st(cur),idx=P.indexOf(p);
