@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GAMBA｜SPI 推論 パターン別ステップ解法</title>
+<meta name="claude:search" content="SPI非言語の推論を9つのパターンに分けた学習ページ。各パターンの例題を、ステップ1から3まで確認クイズに答えながら順に解き進める。ピンク基調の教材風デザインで、キャラクターの吹き出し解説とポップ風のポイント、重要ポイントのまとめがつく。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff7fa,#1c1418);--panel:light-dark(#ffffff,#2a1e24);--ink:light-dark(#2a1f24,#f6eaf0);--sub:light-dark(#6d5a63,#c9b3be);
+--pink:light-dark(#e4417e,#ff79a8);--pinkbg:light-dark(#ffe3ee,#4a2333);--line:light-dark(#f2c6d7,#5c3445);
+--yel:light-dark(#ffe45c,#ffd84a);--teal:light-dark(#0f8b8d,#4fd1c5);--ok:light-dark(#178a4c,#5fd895);--ng:light-dark(#c62f2f,#ff8080)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"M PLUS Rounded 1c",sans-serif;line-height:1.25;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+header{background:var(--pink);color:#fff;padding:28px 16px 22px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+header h1{font-size:clamp(28px,5vw,44px);font-weight:800}
+header p{margin:8px 0 0;font-size:16px;opacity:.95}
+.common{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:18px}
+.common div{background:rgba(255,255,255,.17);border-radius:14px;padding:10px 14px;font-size:15px}
+.common b{display:block;font-size:18px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;scrollbar-width:thin}
+nav button{flex:none;min-height:44px;padding:6px 14px;border-radius:999px;border:2px solid var(--line);background:var(--panel);font-weight:700;font-size:15px}
+nav button[aria-current=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+nav button .ck{color:var(--ok);margin-left:4px}
+nav button[aria-current=true] .ck{color:#fff}
+main{padding:22px 0 60px}
+.ptitle{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:6px}
+.ptitle h2{font-size:clamp(26px,4vw,36px)}
+.ptitle span{font-size:14px;color:var(--sub)}
+.sign{font-size:15px;color:var(--sub);margin:0 0 16px}
+.sign b{color:var(--pink)}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:18px}
+.prob{border-color:var(--pink)}
+.prob h3{font-size:18px;color:var(--pink);margin-bottom:8px}
+.cond{list-style:none;padding:0;margin:10px 0}
+.cond li{padding:6px 10px;background:var(--pinkbg);border-radius:10px;margin:6px 0}
+.q{font-weight:700;margin:12px 0 6px}
+.opts{list-style:none;padding:0;margin:0}
+.opts li{margin:2px 0}
+.imp{background:var(--yel);color:#2a1f24;border-radius:18px;padding:16px 18px;position:relative}
+.imp h3{font-size:20px;margin-bottom:6px}
+.imp ol{margin:0;padding-left:1.4em}
+.imp li{margin:6px 0}
+.imp li b{background:#fff;padding:0 4px;border-radius:4px}
+.metan{display:flex;gap:12px;align-items:flex-start;margin:16px 0}
+.av{flex:none;width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 50% 38%,#ffd9e6 0 34%,transparent 35%),linear-gradient(#a8327a,#e4417e);border:3px solid var(--pink);display:grid;place-items:end center;color:#fff;font-size:11px;font-weight:700;padding-bottom:4px}
+.bub{position:relative;background:var(--panel);border:2px solid var(--pink);border-radius:16px;padding:10px 14px;flex:1}
+.bub::before{content:"";position:absolute;left:-10px;top:20px;border:8px solid transparent;border-right-color:var(--pink);border-left:0}
+.bub .nm{font-size:13px;font-weight:700;color:var(--pink);display:block}
+.steps{display:grid;gap:14px;margin-top:20px}
+.step{background:var(--panel);border:2px solid var(--line);border-radius:18px;overflow:hidden}
+.step.locked{opacity:.55}
+.shead{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--pinkbg)}
+.num{flex:none;background:var(--pink);color:#fff;border-radius:12px;padding:4px 10px;font-family:"M PLUS Rounded 1c";font-weight:800;font-size:15px}
+.shead h3{font-size:18px}
+.sbody{padding:14px 16px}
+.pop{display:inline-block;background:var(--yel);color:#2a1f24;font-weight:700;padding:4px 12px;border-radius:8px;transform:rotate(-2deg);box-shadow:3px 3px 0 var(--pink);margin:2px 0 10px;font-size:15px}
+.open{min-height:44px;padding:8px 18px;border-radius:12px;border:2px solid var(--pink);background:var(--pink);color:#fff;font-weight:700}
+.open:disabled{background:transparent;color:var(--sub);border-color:var(--line);cursor:not-allowed}
+.check{margin-top:14px;padding:12px 14px;border-radius:14px;border:2px dashed var(--teal)}
+.check p{margin:0 0 8px;font-weight:700}
+.check p::before{content:"確認クイズ　";color:var(--teal)}
+.ch{display:flex;flex-wrap:wrap;gap:8px}
+.ch button{min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);text-align:left}
+.ch button.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}
+.ch button.bad{border-color:var(--ng)}
+.fb{margin-top:8px;font-weight:700;min-height:1.5em}
+.fb.good{color:var(--ok)}.fb.bad{color:var(--ng)}
+.final{margin-top:20px;border-color:var(--teal)}
+.final h3{color:var(--teal);font-size:20px;margin-bottom:8px}
+.done{margin-top:14px;padding:14px;border-radius:14px;background:var(--pinkbg)}
+.slots{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.slots span{width:52px;text-align:center;border:2px solid var(--line);border-radius:8px;padding:4px 0;background:var(--bg)}
+.slots span small{display:block;font-size:12px;color:var(--sub);line-height:1.2}
+.slots span.on{border-color:var(--pink);font-weight:700;color:var(--pink)}
+.slots span.x{opacity:.45;text-decoration:line-through}
+table{border-collapse:collapse;margin:8px 0;font-size:16px}
+td,th{border:1.5px solid var(--line);padding:4px 10px;text-align:center}
+th{background:var(--pinkbg)}
+td.no{background:color-mix(in srgb,var(--ink) 18%,transparent)}
+.bar{display:grid;grid-template-columns:4.5em repeat(9,minmax(0,1fr));gap:3px;margin:3px 0;font-size:14px;align-items:center}
+.bar i{display:block;height:26px;border-radius:5px;background:var(--line);font-style:normal;text-align:center;line-height:26px}
+.bar i.on{background:var(--pink);color:#fff}
+.mark{color:var(--pink);font-weight:700}
+.ok{color:var(--ok);font-weight:700}.ng{color:var(--ng);font-weight:700}
+.reset{margin-top:14px;min-height:44px;padding:6px 14px;border-radius:12px;border:2px solid var(--line);background:transparent;font-size:15px}
+footer{font-size:13px;color:var(--sub);text-align:center;padding:20px 16px 40px}
+@media(prefers-reduced-motion:no-preference){.step:not(.locked) .sbody{animation:in .35s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a href="koumuin-spi.html" style="color:#fff;font-size:14px;display:inline-block;min-height:44px;line-height:44px">‹ コース一覧へ戻る</a>
+<h1>SPI推論　パターン別ステップ解法</h1>
+<p>推論は「考える力」より「書き出す手順」で解けます。9つのパターンを、ステップ1→2→3の順に一緒に解いていきましょう。</p>
+<div class="common">
+<div><b>ステップ1　条件を書く</b>枠・表・式・数直線にして、目で見える形にします</div>
+<div><b>ステップ2　全部書き出す</b>あり得るケースを1つ残らず並べます</div>
+<div><b>ステップ3　絞って確かめる</b>条件で消し、残ったケースで選択肢を確認します</div>
+</div>
+</div></header>
+<nav aria-label="パターン一覧"><div class="wrap" id="nav"></div></nav>
+<main><div class="wrap" id="app"></div></main>
+<footer>例題はこの教材のためのオリジナル問題です。キャラクター：四国めたん（VOICEVOX）</footer>
+
+<script>
+{
+const P=[
+{id:"jun",name:"順序",tag:"テストセンター・ペーパー",sign:"「〇位」「すぐ後」「〜より先」など、<b>順番</b>を決める問題",
+intro:"順序の問題は、頭の中だけで考えると、途中で混乱しやすくなります。まず枠を書き、決まっているものから埋めていきましょう。この手順だけ覚えておいてください。",
+prob:`<p>A〜Eの5人が徒競走をした。順位について次のことがわかっている（同着はいない）。</p>
+<ul class="cond"><li>Ⅰ　Bは3位だった。</li><li>Ⅱ　AはCより先にゴールした。</li><li>Ⅲ　DはAのすぐ後にゴールした。</li></ul>
+<p class="q">次のア〜ウのうち、必ず正しいといえるものはどれか。</p>
+<ul class="opts"><li>ア　Aは1位だった</li><li>イ　Cは5位だった</li><li>ウ　Eは4位だった</li></ul>`,
+choices:["アだけ","イだけ","ウだけ","アとイ","アとウ","どれも必ず正しいとはいえない"],ans:0,
+imp:["確定している情報（Bは3位）から<b>先に枠に書く</b>","「すぐ後」「隣」は<b>2人をセットにして</b>動かす","あり得る並びを<b>全部</b>書き出す。1つでも違うケースがあれば「必ず」とはいえない"],
+steps:[
+{t:"確定している情報を枠に書く",pop:"決まっている順位から書きましょう",b:`<p>5つの枠を書いて、ⅠのBだけを先に入れます。</p><div class="slots"><span><small>1位</small>　</span><span><small>2位</small>　</span><span class="on"><small>3位</small>B</span><span><small>4位</small>　</span><span><small>5位</small>　</span></div>`,
+q:"Bを置いたあと、空いている順位はどれ？",o:["1・2・4・5位","1・2・3・4位","2・3・4・5位"],a:0,ok:"その通り！この4つの枠にA・C・D・Eが入ります。",ng:"Bは3位です。3位以外の枠を確認してください。"},
+{t:"「すぐ後」はセットにして、置ける場所を全部さがす",pop:"AとDは2人で1つのブロックです",b:`<p>Ⅲより、Aのすぐ後にDなので <span class="mark">［A D］</span> という2マスのブロックで考えます。3位はBで埋まっているので、ブロックが入れるのは次の2か所だけです。</p>
+<div class="slots"><span class="on"><small>1位</small>A</span><span class="on"><small>2位</small>D</span><span><small>3位</small>B</span><span><small>4位</small>？</span><span><small>5位</small>？</span></div>
+<div class="slots"><span><small>1位</small>？</span><span><small>2位</small>？</span><span><small>3位</small>B</span><span class="on"><small>4位</small>A</span><span class="on"><small>5位</small>D</span></div>`,
+q:"［A D］ブロックが置ける場所は？",o:["1・2位だけ","4・5位だけ","1・2位 または 4・5位"],a:2,ok:"正解！2つの案が書き出せました。",ng:"もう一度。ブロックは隣り合う2マスなので、3位をまたぐことはできません。"},
+{t:"残りの条件で絞り込み、選択肢を確かめる",pop:"条件に合わない案は × で消します",b:`<p>残りのC・Eを入れて、Ⅱ「AはCより先」を確かめます。</p>
+<p>案①　A D B ［C・E］ → CはAより後なので <span class="ok">○ 成り立つ</span>（4位・5位はCとEのどちらでもよい）</p>
+<p>案②　［C・E］ B A D → CがAより先になってしまう</p>`,
+q:"案②（Aが4位・Dが5位）は成り立つ？",o:["成り立つ","成り立たない（CがAより先になる）"],a:1,ok:"よくできました！並びは「A D B ＋ C・Eが4・5位」に決まります。",ng:"案②だとCは1位か2位。Ⅱ「AはCより先」と合いますか？"}],
+end:"ア「Aは1位」はどの場合でも正しいといえます。一方で、CとEは4位・5位のどちらにもなれるので、イもウも「必ず」とはいえません。答えは<b>アだけ</b>です。"},
+
+{id:"ichi",name:"位置関係",tag:"テストセンター・ペーパー",sign:"「間に〇人」「すぐ右」「隣」など、<b>席や部屋の位置</b>を決める問題",
+intro:"位置関係は「間に何人いるか」を数の差に直すのがコツです。左右を入れ替えたケースも忘れずに考えましょう。",
+prob:`<p>横一列に5つの席があり、左から1〜5の番号がついている。P・Q・R・S・Tの5人が1人ずつ座った。</p>
+<ul class="cond"><li>Ⅰ　PとQの間には2人座っている。</li><li>Ⅱ　Rは3番の席に座っている。</li><li>Ⅲ　SはQのすぐ右に座っている。</li></ul>
+<p class="q">次のア〜ウのうち、必ず正しいといえるものはどれか。</p>
+<ul class="opts"><li>ア　TはPの隣に座っている</li><li>イ　Sは端の席に座っている</li><li>ウ　Qは1番の席に座っている</li></ul>`,
+choices:["アだけ","イだけ","ウだけ","アとイ","イとウ","どれも必ず正しいとはいえない"],ans:0,
+imp:["「間に〇人」は<b>席番号の差が〇＋1</b>","PとQを<b>左右入れ替えたケース</b>も必ず書き出す","全部のケースで成り立つもの＝<b>必ず正しい</b>"],
+steps:[
+{t:"決まっている席を置き、「間に2人」を数に直す",pop:"間に2人 ＝ 番号の差は3です",b:`<div class="slots"><span><small>1</small>　</span><span><small>2</small>　</span><span class="on"><small>3</small>R</span><span><small>4</small>　</span><span><small>5</small>　</span></div><p>Rを3番に置きます。PとQの間に2人いるので、たとえば1番と4番のように、番号が離れています。</p>`,
+q:"「PとQの間に2人」のとき、2人の席番号の差はいくつ？",o:["2","3","4"],a:1,ok:"正解！1と4、2と5の組み合わせになります。",ng:"1番と4番の間には、2番・3番の2人。差は 4−1 です。"},
+{t:"PとQの置き方を全部書き出す",pop:"左右の入れ替えも忘れずに",b:`<table><tr><th>案</th><th>P</th><th>Q</th></tr><tr><td>①</td><td>1</td><td>4</td></tr><tr><td>②</td><td>4</td><td>1</td></tr><tr><td>③</td><td>2</td><td>5</td></tr><tr><td>④</td><td>5</td><td>2</td></tr></table>`,
+q:"PとQの置き方は、全部で何通り書き出せる？",o:["2通り","4通り","6通り"],a:1,ok:"その通り！入れ替えも含めて4通りです。",ng:"差が3の組は（1,4）と（2,5）。それぞれPとQを入れ替えると？"},
+{t:"Ⅲで絞り込み、選択肢を全ケースで確かめる",pop:"残ったすべてのケースで確認します",b:`<p>Ⅲ「SはQのすぐ右」を当てはめます。</p>
+<table><tr><th>案</th><th>並び（1→5）</th><th>判定</th></tr>
+<tr><td>①</td><td>P T R Q S</td><td class="ok">○</td></tr>
+<tr><td>②</td><td>Q S R P T</td><td class="ok">○</td></tr>
+<tr><td>③</td><td>Q=5の右に席がない</td><td class="ng">×</td></tr>
+<tr><td>④</td><td>Sが3番＝Rとぶつかる</td><td class="ng">×</td></tr></table>`,
+q:"条件に合う並び方は何通り残る？",o:["1通り","2通り","3通り"],a:1,ok:"よくできました！①と②の2通りで選択肢を確かめます。",ng:"表で判定が○の行を数えてみてください。"}],
+end:"①でも②でもTはPの隣にいるのでアは必ず正しいといえます。②ではSは2番、①ではQは4番なので、イとウは正しいとはいえません。答えは<b>アだけ</b>です。"},
+
+{id:"uchi",name:"内訳",tag:"テストセンター・ペーパー",sign:"「合わせて〇個」「〜より多い」で<b>個数の組み合わせ</b>を考える問題",
+intro:"内訳の問題は、条件を式にしてから、少ない種類で場合分けするのが近道です。「ならば」が出てきたら、反例を探しましょう。",
+prob:`<p>おにぎり・パン・サラダを合わせて8個買った。どれも1個以上買った。</p>
+<ul class="cond"><li>Ⅰ　おにぎりはパンより多い。</li><li>Ⅱ　サラダは2個以下である。</li></ul>
+<p class="q">次のア〜ウのうち、必ず正しいといえるものはどれか。</p>
+<ul class="opts"><li>ア　パンが2個ならば、おにぎりは5個である</li><li>イ　おにぎりが4個ならば、サラダは1個である</li><li>ウ　サラダが2個ならば、パンは2個以下である</li></ul>`,
+choices:["アだけ","イだけ","ウだけ","アとイ","アとウ","イとウ"],ans:2,
+imp:["条件は<b>式と不等号</b>に直す（お＋パ＋サ＝8、お＞パ、サ≦2）","いちばん<b>範囲のせまいもの</b>（サラダ）で場合分け","「〜ならば」は前半に合う行だけ見て、<b>反例が1つでもあれば×</b>"],
+steps:[
+{t:"条件を式にする",pop:"文章を式に直しましょう",b:`<p><span class="mark">お＋パ＋サ＝8</span>　（どれも1個以上）<br><span class="mark">お ＞ パ</span><br><span class="mark">サ ≦ 2</span></p>`,
+q:"サラダの個数として、あり得るのは？",o:["1個だけ","1個か2個","0〜2個"],a:1,ok:"正解！「1個以上」なので0個はありません。",ng:"「どれも1個以上」という条件を思い出してください。"},
+{t:"サラダの個数で場合分けして、全部書き出す",pop:"もれなく全部書き出します",b:`<table><tr><th>サラダ</th><th>おにぎり＋パン</th><th>（お, パ）</th></tr>
+<tr><td>1個</td><td>7個</td><td>（6,1）（5,2）（4,3）</td></tr>
+<tr><td>2個</td><td>6個</td><td>（5,1）（4,2）</td></tr></table>
+<p>（3,3）は「お＞パ」にならないので入りません。</p>`,
+q:"あり得る組み合わせは全部で何通り？",o:["3通り","5通り","6通り"],a:1,ok:"その通り！この5通りで選択肢を調べます。",ng:"表の（お, パ）の組を数えてみましょう。"},
+{t:"「ならば」は反例をさがす",pop:"反例が1つあれば「必ず」とはいえません",b:`<p>ア「パン2個ならば」→ 当てはまる行は（5,2,1）と（4,2,2）。おにぎり4個もあるので <span class="ng">×</span></p>
+<p>ウ「サラダ2個ならば」→（5,1,2）（4,2,2）。パンは1個か2個なので <span class="ok">○</span></p>
+<p>イ「おにぎり4個ならば」→ 当てはまる行は（4,3,1）と（4,2,2）……</p>`,
+q:"イ「おにぎりが4個ならばサラダは1個」は言い切れる？",o:["言い切れる","言い切れない（4,2,2が反例）"],a:1,ok:"お見事！（4,2,2）ではサラダが2個なので×です。",ng:"（4,2,2）のサラダの個数を確認してください。"}],
+end:"アとイには反例があり、ウはどの行でも成り立ちます。答えは<b>ウだけ</b>。「ならば」の問題は、反例を1つ見つければ判断できます。"},
+
+{id:"taisen",name:"対戦（勝敗）",tag:"テストセンター・ペーパー",sign:"「総当たり」「トーナメント」「〇勝」など、<b>試合の勝ち負け</b>を決める問題",
+intro:"対戦の問題は、必ず対戦表を書きましょう。1試合で2マス埋まる、という点がポイントです。",
+prob:`<p>A・B・C・Dの4チームが総当たり戦（どのチームとも1回ずつ対戦）を行った。引き分けはない。</p>
+<ul class="cond"><li>Ⅰ　AはBに勝った。</li><li>Ⅱ　Cは全敗した。</li><li>Ⅲ　BとDの勝ち数は同じだった。</li></ul>
+<p class="q">Dが勝った相手として正しいものはどれか。</p>`,
+choices:["Aだけ","Cだけ","AとC","BとC","AとBとC"],ans:2,
+imp:["対戦表は<b>1試合で2マス</b>（勝ち○と負け×）を同時に書く","総当たりの試合数は<b>n×(n−1)÷2</b>（4チームなら6試合）","空いているマスだけを<b>場合分け</b>する"],
+steps:[
+{t:"対戦表を書く",pop:"1試合 ＝ 2マスです",b:`<table><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+<tr><th>A</th><td class="no"></td><td></td><td></td><td></td></tr><tr><th>B</th><td></td><td class="no"></td><td></td><td></td></tr>
+<tr><th>C</th><td></td><td></td><td class="no"></td><td></td></tr><tr><th>D</th><td></td><td></td><td></td><td class="no"></td></tr></table>
+<p>行のチームから見た結果を書きます。「AはBに勝った」なら、A行B列に○、B行A列に×。</p>`,
+q:"4チームの総当たり戦は、全部で何試合？",o:["4試合","6試合","8試合"],a:1,ok:"正解！4×3÷2＝6試合です。",ng:"4×3÷2 を計算してみてください。同じ試合を2回数えないように、2で割ります。"},
+{t:"わかっている勝敗を書き込む",pop:"わかるマスから埋めていきます",b:`<table><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>勝ち数</th></tr>
+<tr><th>A</th><td class="no"></td><td>○</td><td>○</td><td>？</td><td>2＋?</td></tr><tr><th>B</th><td>×</td><td class="no"></td><td>○</td><td>？</td><td>1＋?</td></tr>
+<tr><th>C</th><td>×</td><td>×</td><td class="no"></td><td>×</td><td>0</td></tr><tr><th>D</th><td>？</td><td>？</td><td>○</td><td class="no"></td><td>1＋?</td></tr></table>`,
+q:"まだ結果がわからない試合はどれ？",o:["A対D と B対D","A対C と B対D","B対C と A対D"],a:0,ok:"その通り！残りはこの2試合だけです。",ng:"表の「？」がついているマスを確認してください。"},
+{t:"残りの試合を場合分けして、Ⅲで絞る",pop:"空いているマスだけ考えれば大丈夫です",b:`<p>今の勝ち数は B＝1、D＝1。B対Dでは必ず差がつくので、Dが<span class="mark">Aに勝って1つ追いつく</span>必要があります。</p>
+<table><tr><th>A対D</th><th>B対D</th><th>Bの勝ち数</th><th>Dの勝ち数</th><th>Ⅲ</th></tr>
+<tr><td>Dの勝ち</td><td>Bの勝ち</td><td>2</td><td>2</td><td class="ok">○</td></tr>
+<tr><td>Dの勝ち</td><td>Dの勝ち</td><td>1</td><td>3</td><td class="ng">×</td></tr>
+<tr><td>Aの勝ち</td><td>Bの勝ち</td><td>2</td><td>1</td><td class="ng">×</td></tr>
+<tr><td>Aの勝ち</td><td>Dの勝ち</td><td>1</td><td>2</td><td class="ng">×</td></tr></table>`,
+q:"Ⅲ（BとDの勝ち数が同じ）になるのはどれ？",o:["DがAに勝ち、BがDに勝つ","AがDに勝ち、DがBに勝つ","AがDに勝ち、BがDに勝つ"],a:0,ok:"よくできました！Dが勝ったのはAとCです。",ng:"表で、Bの勝ち数とDの勝ち数が同じになる行を探してください。"}],
+end:"Dが勝った相手はAとCです。答えは<b>AとC</b>です。最後に、勝ち数の合計（A2＋B2＋C0＋D2＝6）が試合数と一致するか確かめておくと安心です。"},
+
+{id:"seigo",name:"正誤（発言）",tag:"テストセンター・ペーパー",sign:"「Pが正しければQも必ず正しい」のように、<b>発言どうしの関係</b>を判断する問題",
+intro:"正誤の問題は、発言をぜんぶ同じものさし（数）にそろえるのがコツです。そろえたあとは、範囲がすっぽり入るかを確認するだけです。",
+prob:`<p>袋の中に赤玉と白玉が合わせて10個入っている（どちらも1個以上）。これについて3人が次のように発言した。</p>
+<ul class="cond"><li>P「赤玉は7個以上ある」</li><li>Q「白玉は4個以下である」</li><li>R「赤玉は白玉より多い」</li></ul>
+<p class="q">次の推論ア〜ウのうち、正しいものはどれか。</p>
+<ul class="opts"><li>ア　Pが正しければ、Qも必ず正しい</li><li>イ　Qが正しければ、Rも必ず正しい</li><li>ウ　Rが正しければ、Pも必ず正しい</li></ul>`,
+choices:["アだけ","イだけ","ウだけ","アとイ","アとウ","イとウ"],ans:3,
+imp:["発言を<b>同じものさし</b>（ここでは赤玉の個数）に直す","「XならばY」は<b>Xの範囲がYの範囲にすっぽり入る</b>とき正しい","はみ出した数が<b>反例</b>"],
+steps:[
+{t:"発言を「赤玉の個数」にそろえる",pop:"ものさしを1本にそろえます",b:`<p>赤＋白＝10、どちらも1個以上なので、赤玉は1〜9個。</p>
+<p>P：赤7個以上 → <span class="mark">赤7〜9</span><br>Q：白4個以下 → 赤は10−4＝6個以上 → ？<br>R：赤＞白 → 赤が6個以上（5個ずつだと同じ）</p>`,
+q:"Q「白玉は4個以下」を赤玉の個数で言いかえると？",o:["赤6〜9個","赤4〜9個","赤7〜9個"],a:0,ok:"正解！白が4個以下なら、赤は6個以上です。",ng:"白が4個なら赤は6個。白が減ると赤は増えます。"},
+{t:"範囲を帯で並べる",pop:"図にするとひと目でわかります",b:`<div class="bar"><span></span>${[1,2,3,4,5,6,7,8,9].map(n=>`<i>${n}</i>`).join("")}</div>
+<div class="bar"><span>P</span>${[1,2,3,4,5,6,7,8,9].map(n=>`<i class="${n>=7?"on":""}"></i>`).join("")}</div>
+<div class="bar"><span>Q</span>${[1,2,3,4,5,6,7,8,9].map(n=>`<i class="${n>=6?"on":""}"></i>`).join("")}</div>
+<div class="bar"><span>R</span>${[1,2,3,4,5,6,7,8,9].map(n=>`<i class="${n>=6?"on":""}"></i>`).join("")}</div>
+<p>ピンクの部分が、その発言が正しいときの赤玉の個数です。</p>`,
+q:"Rが正しいときの赤玉の個数は？",o:["5〜9個","6〜9個","7〜9個"],a:1,ok:"その通り！QとRは同じ範囲になりました。",ng:"5個ずつのときは「多い」とはいえません。"},
+{t:"すっぽり入るかを確かめる",pop:"はみ出した部分が反例です",b:`<p>ア　P（7〜9）はQ（6〜9）にすっぽり入る → <span class="ok">○</span></p>
+<p>イ　Q（6〜9）はR（6〜9）にすっぽり入る → <span class="ok">○</span></p>
+<p>ウ　R（6〜9）はP（7〜9）に入る？ → 6がはみ出す……</p>`,
+q:"ウ「Rが正しければPも正しい」の反例は？",o:["赤6個・白4個","赤8個・白2個","赤5個・白5個"],a:0,ok:"お見事！赤6個はRに合うのにPに合いません。",ng:"Rには合うけれど、P（赤7個以上）には合わないものを探してください。"}],
+end:"アとイは正しく、ウは赤6個という反例があります。答えは<b>アとイ</b>です。"},
+
+{id:"heikin",name:"平均",tag:"テストセンター・ペーパー",sign:"「平均〇点」「〇人の平均」から、<b>一人ひとりの値</b>を求める問題",
+intro:"平均を見たら、すぐに合計に直しましょう。これが鉄則です。合計にすれば、あとは足し算と引き算だけで解けます。",
+prob:`<p>P・Q・Rの3人が100点満点のテストを受けた。</p>
+<ul class="cond"><li>Ⅰ　3人の平均点は70点だった。</li><li>Ⅱ　PとQの平均点は65点だった。</li><li>Ⅲ　QはPより10点高かった。</li></ul>
+<p class="q">Pの点数は何点か。</p>`,
+choices:["55点","60点","65点","70点","80点"],ans:1,
+imp:["平均を見たら<b>合計＝平均×人数</b>に直す","合計どうしを<b>引き算</b>して1人分を出す","和と差がわかれば<b>小さい方＝(和−差)÷2</b>"],
+steps:[
+{t:"平均を合計に直す",pop:"平均を見たら、すぐ合計に",b:`<p>3人の合計 ＝ 70×3 ＝ <span class="mark">210点</span></p><p>PとQの合計 ＝ 65×2 ＝ ？</p>`,
+q:"PとQの合計点は？",o:["65点","130点","195点"],a:1,ok:"正解！65×2＝130点です。",ng:"2人の平均なので、平均×2 です。"},
+{t:"合計の引き算で1人分を出す",pop:"大きい合計 − 小さい合計",b:`<p>R ＝（3人の合計）−（PとQの合計）＝ 210 − 130</p>`,
+q:"Rは何点？",o:["70点","75点","80点"],a:2,ok:"その通り！R＝80点。",ng:"210−130 を計算してみてください。"},
+{t:"和と差で2人を分ける",pop:"和と差の線分図で考えます",b:`<p>P＋Q＝130、QはPより10点高い。</p>
+<p>130から差の10を引くと120。これは「Pの点が2つ分」の大きさです。<br>P ＝（130−10）÷2</p>`,
+q:"130−10＝120 は何の2つ分？",o:["Pの点数の2つ分","Qの点数の2つ分","Rの点数の2つ分"],a:0,ok:"よくできました！P＝120÷2＝60点です。",ng:"大きいQから10点を取ると、Pと同じになります。"}],
+end:"P＝60点、Q＝70点、R＝80点です。答えは<b>60点</b>。最後に（60＋70＋80）÷3＝70 で検算しておくと確実です。"},
+
+{id:"seisu",name:"整数（個数）",tag:"テストセンター・WEB",sign:"「代金〇円」「どちらも1個以上」など、<b>答えが整数</b>になることを使う問題",
+intro:"個数は必ず整数。だから、表を作って順番に試せば必ず見つかります。あわてずに書き出していきましょう。",
+prob:`<p>1個80円のりんごと1個50円のみかんを、どちらも1個以上買ったところ、代金は合計520円だった。</p>
+<p class="q">りんごとみかんを、合わせて何個買ったか。</p>`,
+choices:["6個","7個","8個","9個","10個"],ans:2,
+imp:["まず<b>式</b>にして、両辺を同じ数で割って<b>小さく</b>する","値段の<b>高いほう</b>の個数で表を作ると候補が少ない","<b>一の位</b>に注目すると速い"],
+steps:[
+{t:"式にして簡単にする",pop:"両辺を10で割ります",b:`<p>りんご＝り個、みかん＝み個とすると</p><p><span class="mark">80×り ＋ 50×み ＝ 520</span></p>`,
+q:"両辺を10で割ると、式はどうなる？",o:["8り＋5み＝52","8り＋5み＝520","80り＋5み＝52"],a:0,ok:"正解！数が小さくなって計算が楽になります。",ng:"80も50も520も、すべて10で割ります。"},
+{t:"高いほう（りんご）の個数で表を作る",pop:"1個から順番に試します",b:`<table><tr><th>り</th><th>52−8り</th><th>み</th></tr>
+<tr><td>1</td><td>44</td><td class="ng">×</td></tr><tr><td>2</td><td>36</td><td class="ng">×</td></tr><tr><td>3</td><td>28</td><td class="ng">×</td></tr>
+<tr><td>4</td><td>20</td><td>？</td></tr><tr><td>5</td><td>12</td><td class="ng">×</td></tr><tr><td>6</td><td>4</td><td class="ng">×</td></tr></table>
+<p>「52−8り」が5で割り切れれば、みかんの個数が整数になります。</p>`,
+q:"りんごが4個のとき、みかんは何個？",o:["2個","4個","5個"],a:1,ok:"その通り！20÷5＝4個です。",ng:"5み＝20 になるみは？"},
+{t:"一の位で確かめて、答えを出す",pop:"5の倍数は一の位が0か5",b:`<p>5×み は必ず一の位が0か5。表で一の位が0か5なのは「20」だけなので、組み合わせは（り,み）＝（4,4）の1通り。</p>`,
+q:"5×（みかんの数）の一の位は？",o:["0か5","いつも偶数","何でもよい"],a:0,ok:"よくできました！だから候補はすぐ見つかります。",ng:"5、10、15、20……と書き出してみてください。"}],
+end:"りんご4個・みかん4個で、合わせて<b>8個</b>です。検算：80×4＋50×4＝320＋200＝520円。条件どおりです。"},
+
+{id:"wari",name:"割合（％）",tag:"テストセンター・ペーパー",sign:"「〇％増えた」「〇％減った」で、<b>元の数</b>を求める問題",
+intro:"割合の問題は「何に対する〇％か」を見ぬくことが大切です。わからない数はxと置いて、表にしてしまいましょう。",
+prob:`<p>ある学校の昨年の生徒数は300人だった。今年は、男子が昨年より10％増え、女子が昨年より5％減ったので、全体では昨年より3人増えた。</p>
+<p class="q">昨年の男子は何人か。</p>`,
+choices:["100人","120人","150人","180人","200人"],ans:1,
+imp:["わからない数を<b>x</b>と置き、もう一方を<b>300−x</b>で表す","増えた分＝<b>元の数×割合</b>（10％増なら＋0.1x）","最後に<b>検算</b>して条件に合うか確かめる"],
+steps:[
+{t:"わからない数をxと置いて表にする",pop:"男子＝x、女子＝300−x",b:`<table><tr><th></th><th>男子</th><th>女子</th><th>合計</th></tr><tr><th>昨年</th><td>x</td><td>？</td><td>300</td></tr></table>`,
+q:"昨年の女子をxで表すと？",o:["300−x","x−300","300＋x"],a:0,ok:"正解！合計300から男子を引きます。",ng:"全体300人から男子x人を引くと、女子の人数になります。"},
+{t:"増えた分・減った分を式にする",pop:"増減した分だけで式を作ります",b:`<p>男子の増えた分：x×0.1 ＝ 0.1x<br>女子の減った分：(300−x)×0.05<br>全体の増えた分：3人</p>`,
+q:"正しい式はどれ？",o:["0.1x − 0.05(300−x) ＝ 3","0.1x ＋ 0.05(300−x) ＝ 3","1.1x − 0.95(300−x) ＝ 3"],a:0,ok:"その通り！増えた分から減った分を引いて3人です。",ng:"女子は「減った」ので引き算。増減の分だけで式を作ります。"},
+{t:"計算して検算する",pop:"最後に検算しましょう",b:`<p>0.1x − 15 ＋ 0.05x ＝ 3<br>0.15x ＝ 18</p>`,
+q:"0.15x＝18 のとき、xは？",o:["12","120","1200"],a:1,ok:"よくできました！x＝18÷0.15＝120。",ng:"18÷0.15 は、両方を100倍して 1800÷15 と同じです。"}],
+end:"昨年の男子は<b>120人</b>です。検算：男子は12人増え、女子180人は9人減って、12−9＝3人増。条件どおりです。"},
+
+{id:"jouken",name:"条件判断（ア・イ）",tag:"テストセンター・WEB",sign:"「ア、イのどちらの情報があれば問いの答えがわかるか」を選ぶ問題",
+intro:"この形は、ア→イ→両方の順に1つずつ考えれば迷いません。実際に数を当てはめて、答えが1つに決まるかを確認しましょう。",
+prob:`<p>P・Q・Rの3人の年齢について、Pは20歳、Qは24歳であることがわかっている。</p>
+<p class="q">【問い】Rは何歳か。</p>
+<ul class="cond"><li>ア　3人の平均年齢は23歳である。</li><li>イ　RはQより年上である。</li></ul>
+<p class="q">問いの答えを知るために、ア・イのどちらの情報があればよいか。</p>`,
+choices:["アだけでわかるが、イだけではわからない","イだけでわかるが、アだけではわからない","アとイの両方でわかるが、片方だけではわからない","アだけでも、イだけでもわかる","アとイの両方があってもわからない"],ans:0,
+imp:["<b>アだけ</b>→<b>イだけ</b>→<b>両方</b>の順に1つずつ考える","「わかる」＝答えが<b>1つに決まる</b>こと","迷ったら<b>具体的な数</b>を当てはめてみる"],
+steps:[
+{t:"アだけで考える",pop:"まずはアだけで考えます",b:`<p>平均23歳 → 3人の合計＝23×3＝69歳<br>R＝69−20−24</p>`,
+q:"アだけで、Rの年齢は決まる？",o:["決まる（25歳）","決まらない"],a:0,ok:"正解！アだけでR＝25歳と1つに決まります。",ng:"69−44 を計算してみてください。答えは1つに決まりますね。"},
+{t:"イだけで考える",pop:"次にイだけで考えます",b:`<p>RはQ（24歳）より年上 → Rは25歳、26歳、27歳……</p>`,
+q:"イだけで、Rの年齢は決まる？",o:["1つに決まる","決まらない（25歳以上ならどれでもよい）"],a:1,ok:"その通り！イだけでは1つに決まりません。",ng:"25歳でも30歳でも「Qより年上」にあてはまります。"},
+{t:"結果を選択肢に当てはめる",pop:"○×の組み合わせで選びます",b:`<table><tr><th>アだけ</th><th>イだけ</th></tr><tr><td class="ok">○ わかる</td><td class="ng">× わからない</td></tr></table>
+<p>片方だけでわかったら、「両方そろえる」ことは考えなくてかまいません。</p>`,
+q:"アとイを合わせて考える必要はある？",o:["ある","ない（アだけで決まるから）"],a:1,ok:"よくできました！あとは選択肢を選ぶだけです。",ng:"アだけで答えが出ているので、両方を合わせて考える必要はありません。"}],
+end:"アだけで25歳とわかり、イだけではわかりません。答えは<b>「アだけでわかるが、イだけではわからない」</b>です。"}
+];
+
+const K="spi-suiron-v1";
+let S={};
+try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+const st=id=>S[id]||(S[id]={open:1,q:{},fin:null});
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+let cur=P.find(p=>"#"+p.id===location.hash)?.id||P[0].id;
+const nav=document.getElementById("nav"),app=document.getElementById("app");
+
+function renderNav(){
+nav.innerHTML=P.map((p,i)=>`<button data-go="${p.id}" aria-current="${p.id===cur}">${i+1}. ${p.name}${S[p.id]?.fin===p.ans?'<span class="ck">✓</span>':""}</button>`).join("");
+nav.querySelector('[aria-current=true]')?.scrollIntoView({block:"nearest",inline:"nearest"});
+}
+function metan(t){return `<div class="metan"><div class="av" aria-hidden="true">めたん</div><div class="bub"><span class="nm">四国めたん</span>${t}</div></div>`}
+
+function render(){
+const p=P.find(x=>x.id===cur),s=st(cur),idx=P.indexOf(p);
+const stepHtml=p.steps.map((x,i)=>{
+ const n=i+1,open=n<=s.open,ans=s.q[n];
+ if(!open)return `<section class="step locked"><div class="shead"><span class="num">ステップ${n}</span><h3>${x.t}</h3></div><div class="sbody"><button class="open" disabled>ステップ${n-1}の確認クイズに正解すると開きます</button></div></section>`;
+ return `<section class="step"><div class="shead"><span class="num">ステップ${n}</span><h3>${x.t}</h3></div><div class="sbody">
+ <span class="pop">${x.pop}</span>${x.b}
+ <div class="check"><p>${x.q}</p><div class="ch">${x.o.map((o,j)=>`<button data-s="${n}" data-o="${j}" class="${ans===j?(j===x.a?"good":"bad"):""}">${o}</button>`).join("")}</div>
+ <div class="fb ${ans==null?"":ans===x.a?"good":"bad"}" aria-live="polite">${ans==null?"":ans===x.a?"正解！ "+x.ok:"もう一度！ "+x.ng}</div></div></div></section>`}).join("");
+const allOk=p.steps.every((x,i)=>s.q[i+1]===x.a);
+app.innerHTML=`<div class="ptitle"><h2>パターン${idx+1}　${p.name}</h2><span>${p.tag}</span></div>
+<p class="sign">見分け方：${p.sign}</p>
+<div class="grid">
+<div class="card prob"><h3>例題</h3>${p.prob}</div>
+<div><div class="imp"><h3>【重要】解法ポイント</h3><ol>${p.imp.map(x=>`<li>${x}</li>`).join("")}</ol></div>${metan(p.intro)}</div>
+</div>
+<div class="steps">${stepHtml}</div>
+<div class="card final"><h3>答えを選ぼう</h3>
+<p style="margin:0 0 10px;font-size:15px;color:var(--sub)">${allOk?"ステップ3まで終わりました。選択肢を選んでください。":"先に自分で選んでもかまいません。迷ったらステップを進めましょう。"}</p>
+<div class="ch">${p.choices.map((c,j)=>`<button data-f="${j}" class="${s.fin===j?(j===p.ans?"good":"bad"):""}">${String.fromCharCode(65+j)}　${c}</button>`).join("")}</div>
+${s.fin==null?"":s.fin===p.ans?`<div class="done"><b class="ok">正解！</b>${metan(p.end)}${idx<P.length-1?`<button class="open" data-go="${P[idx+1].id}">次のパターン「${P[idx+1].name}」へ進む</button>`:`<b>全パターン完了です。おつかれさまでした。</b>`}</div>`:`<div class="fb bad">おしい！${allOk?"ステップの表をもう一度見直してみましょう。":"ステップを順に進めると、答えが見えてきます。"}</div>`}
+<button class="reset" data-r="1">この例題を最初からやり直す</button></div>`;
+renderNav();
+}
+
+document.addEventListener("click",e=>{
+const b=e.target.closest("button");if(!b||b.disabled)return;
+if(b.dataset.go){cur=b.dataset.go;history.replaceState(null,"","#"+cur);render();scrollTo({top:document.querySelector("nav").offsetTop,behavior:"smooth"});return}
+const p=P.find(x=>x.id===cur),s=st(cur);
+if(b.dataset.s){const n=+b.dataset.s,j=+b.dataset.o;s.q[n]=j;if(j===p.steps[n-1].a&&s.open<n+1&&n<3)s.open=n+1;save();render();return}
+if(b.dataset.f){s.fin=+b.dataset.f;save();render();return}
+if(b.dataset.r){S[cur]={open:1,q:{},fin:null};save();render()}
+});
+addEventListener("hashchange",()=>{const f=P.find(p=>"#"+p.id===location.hash);if(f){cur=f.id;render()}});
+render();
+}
+</script>
+</body>
+</html>
