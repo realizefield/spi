@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GAMBA｜SPI 非言語 パターン別ステップ解法</title>
+<meta name="claude:search" content="SPI非言語（計算分野）を20のパターンに分けた学習ページ。図表、集合、場合の数、確率、損益算、仕事算、速さ、割合、グラフの領域、装置と回路などの例題を、ステップ1から3まで確認クイズに答えながら解き進める。ピンク基調の教材風デザインで、吹き出し解説と重要ポイントがつく。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--fill:light-dark(#d93674,#c2336b);
+--bg:light-dark(#fff7fa,#1c1418);--panel:light-dark(#ffffff,#2a1e24);--ink:light-dark(#2a1f24,#f6eaf0);--sub:light-dark(#6d5a63,#c9b3be);
+--pink:light-dark(#e4417e,#ff79a8);--pinkbg:light-dark(#ffe3ee,#4a2333);--line:light-dark(#f2c6d7,#5c3445);
+--yel:light-dark(#ffe45c,#ffd84a);--teal:light-dark(#0f8b8d,#4fd1c5);--ok:light-dark(#178a4c,#5fd895);--ng:light-dark(#c62f2f,#ff8080)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"M PLUS Rounded 1c",sans-serif;line-height:1.25;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+header{background:var(--fill);color:#fff;padding:28px 16px 22px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+header h1{font-size:clamp(28px,5vw,44px);font-weight:800}
+header p{margin:8px 0 0;font-size:16px;opacity:.95}
+.common{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:18px}
+.common div{background:rgba(255,255,255,.17);border-radius:14px;padding:10px 14px;font-size:15px}
+.common b{display:block;font-size:18px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;scrollbar-width:thin}
+nav button{flex:none;min-height:44px;padding:6px 14px;border-radius:999px;border:2px solid var(--line);background:var(--panel);font-weight:700;font-size:15px}
+nav button[aria-current=true]{background:var(--fill);border-color:var(--pink);color:#fff}
+nav button .ck{color:var(--ok);margin-left:4px}
+nav button[aria-current=true] .ck{color:#fff}
+main{padding:22px 0 60px}
+.ptitle{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:6px}
+.ptitle h2{font-size:clamp(26px,4vw,36px)}
+.ptitle span{font-size:14px;color:var(--sub)}
+.sign{font-size:15px;color:var(--sub);margin:0 0 16px}
+.sign b{color:var(--pink)}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:18px}
+.prob{border-color:var(--pink)}
+.prob h3{font-size:18px;color:var(--pink);margin-bottom:8px}
+.cond{list-style:none;padding:0;margin:10px 0}
+.cond li{padding:6px 10px;background:var(--pinkbg);border-radius:10px;margin:6px 0}
+.q{font-weight:700;margin:12px 0 6px}
+.opts{list-style:none;padding:0;margin:0}
+.opts li{margin:2px 0}
+.imp{background:var(--yel);color:#2a1f24;border-radius:18px;padding:16px 18px;position:relative}
+.imp h3{font-size:20px;margin-bottom:6px}
+.imp ol{margin:0;padding-left:1.4em}
+.imp li{margin:6px 0}
+.imp li b{background:#fff;padding:0 4px;border-radius:4px}
+.metan{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin:16px 0}
+.face{display:block;width:150px;height:auto;border-radius:14px;border:3px solid var(--pink);background:#fff}
+.bub{position:relative;background:var(--panel);border:2px solid var(--pink);border-radius:16px;padding:10px 14px;align-self:stretch}
+.bub::before{content:"";position:absolute;left:60px;top:-10px;border:8px solid transparent;border-bottom-color:var(--pink);border-top:0}
+.bub .nm{font-size:13px;font-weight:700;color:var(--pink);display:block}
+.steps{display:grid;gap:14px;margin-top:20px}
+.step{background:var(--panel);border:2px solid var(--line);border-radius:18px;overflow:hidden}
+.step.locked{opacity:.55}
+.shead{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--pinkbg)}
+.num{flex:none;background:var(--fill);color:#fff;border-radius:12px;padding:4px 10px;font-family:"M PLUS Rounded 1c";font-weight:800;font-size:15px}
+.shead h3{font-size:18px}
+.sbody{padding:14px 16px}
+.pop{display:inline-block;background:var(--yel);color:#2a1f24;font-weight:700;padding:4px 12px;border-radius:8px;transform:rotate(-2deg);box-shadow:3px 3px 0 var(--pink);margin:2px 0 10px;font-size:15px}
+.open{min-height:44px;padding:8px 18px;border-radius:12px;border:2px solid var(--pink);background:var(--fill);color:#fff;font-weight:700}
+.open:disabled{background:transparent;color:var(--sub);border-color:var(--line);cursor:not-allowed}
+.check{margin-top:14px;padding:12px 14px;border-radius:14px;border:2px dashed var(--teal)}
+.check p{margin:0 0 8px;font-weight:700}
+.check p::before{content:"確認クイズ　";color:var(--teal)}
+.ch{display:flex;flex-wrap:wrap;gap:8px}
+.ch button{min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);text-align:left}
+.ch button.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}
+.ch button.bad{border-color:var(--ng)}
+.fb{margin-top:8px;font-weight:700;min-height:1.5em}
+.fb.good{color:var(--ok)}.fb.bad{color:var(--ng)}
+.final{margin-top:20px;border-color:var(--teal)}
+.final h3{color:var(--teal);font-size:20px;margin-bottom:8px}
+.done{margin-top:14px;padding:14px;border-radius:14px;background:var(--pinkbg)}
+.slots{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.slots span{width:52px;text-align:center;border:2px solid var(--line);border-radius:8px;padding:4px 0;background:var(--bg)}
+.slots span small{display:block;font-size:12px;color:var(--sub);line-height:1.2}
+.slots span.on{border-color:var(--pink);font-weight:700;color:var(--pink)}
+.slots span.x{opacity:.45;text-decoration:line-through}
+table{border-collapse:collapse;margin:8px 0;font-size:16px}
+td,th{border:1.5px solid var(--line);padding:4px 10px;text-align:center}
+th{background:var(--pinkbg)}
+td.no{background:color-mix(in srgb,var(--ink) 18%,transparent)}
+.bar{display:grid;grid-template-columns:4.5em repeat(9,minmax(0,1fr));gap:3px;margin:3px 0;font-size:14px;align-items:center}
+.bar i{display:block;height:26px;border-radius:5px;background:var(--line);font-style:normal;text-align:center;line-height:26px}
+.bar i.on{background:var(--fill);color:#fff}
+.mark{color:var(--pink);font-weight:700}
+.ok{color:var(--ok);font-weight:700}.ng{color:var(--ng);font-weight:700}
+.reset{margin-top:14px;min-height:44px;padding:6px 14px;border-radius:12px;border:2px solid var(--line);background:transparent;font-size:15px}
+footer{font-size:13px;color:var(--sub);text-align:center;padding:20px 16px 40px}
+@media(prefers-reduced-motion:no-preference){.step.new .sbody{animation:in .35s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;font-size:.9em;margin:0 3px}
+.fr span+span{border-top:1.5px solid currentColor}.fr span{padding:0 3px}
+.seg{display:flex;gap:3px;margin:10px 0}.seg span{background:var(--pinkbg);border:1.5px solid var(--line);border-radius:8px;padding:6px 4px;text-align:center;font-size:14px;line-height:1.4;font-weight:700}.seg span span{background:none;border:0;padding:0 2px;border-radius:0}.seg .on{background:var(--fill);border-color:var(--pink);color:#fff}.seg .fr span+span{border-top:1.5px solid currentColor}
+.fig{display:block;width:100%;max-width:400px;height:auto;margin:10px 0}.fig *{vector-effect:non-scaling-stroke}
+.fig path,.fig rect,.fig circle,.fig polygon{fill:none;stroke:var(--ink);stroke-width:1.8}.fig .hi{fill:color-mix(in srgb,var(--pink) 25%,transparent)}.fig .dot,.fig .ah{fill:var(--ink)}
+.fig text{fill:var(--ink);font-size:14px;text-anchor:middle}.fig .b{font-weight:700;font-size:16px}.fig .v{fill:var(--pink)}
+caption{text-align:left;font-size:14px;font-weight:700;color:var(--sub)}
+.read{background:var(--pinkbg);border-radius:10px;padding:10px 12px;margin:0 0 6px}
+.idx{margin:16px 0 6px;background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:0 16px}
+.idx summary{min-height:48px;display:flex;align-items:center;gap:10px;font-weight:700;cursor:pointer}.idx summary::before{content:"▶";color:var(--pink)}.idx[open] summary::before{content:"▼"}
+.idx summary span{font-size:14px;color:var(--sub)}
+.idx h3{font-size:15px;color:var(--pink);margin:8px 0 6px}.idx .ch{margin-bottom:14px}.idx .ch button{font-size:15px;font-weight:700}
+.idx .ck{color:var(--ok);margin-left:4px}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:20px}.pn button{min-height:44px;padding:6px 14px;border-radius:12px;border:2px solid var(--line);background:var(--panel);font-weight:700;font-size:15px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a href="koumuin-spi.html" style="color:#fff;font-size:14px;display:inline-block;min-height:44px;line-height:44px">‹ コース一覧へ戻る</a>
+<h1>SPI非言語　パターン別ステップ解法</h1>
+<p>非言語は「ひらめき」より「手順」で解けます。よく出る20のパターンを、ステップ1→2→3の順に一緒に解いていきましょう。</p>
+<div class="common">
+<div><b>ステップ1　整理する</b>図・表・式にして、使う数字をはっきりさせます</div>
+<div><b>ステップ2　そろえて計算する</b>単位や「もとになる全体」をそろえます</div>
+<div><b>ステップ3　仕上げて確かめる</b>聞かれていることに合っているか確認します</div>
+</div>
+</div></header>
+<div class="wrap"><details class="idx" id="idx"><summary>20パターンの一覧から選ぶ<span id="cnt"></span></summary><div id="list"></div></details></div>
+<nav aria-label="パターン一覧"><div class="wrap" id="nav"></div></nav>
+<main><div class="wrap" id="app"></div></main>
+<footer>例題はこの教材のためのオリジナル問題です。キャラクター：四国めたん（VOICEVOX）</footer>
+
+<script>
+{
+const F=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const seg=a=>`<div class="seg">${a.map(([w,t,on])=>`<span style="flex:${w} 1 0" class="${on?"on":""}">${t}</span>`).join("")}</div>`;
+const AIU=["アだけ","イだけ","ウだけ","アとイ","アとウ","イとウ"];
+const ALL="テストセンター・ペーパー・WEB";
+const venn=(a,b,c,d,hi)=>`<svg class="fig" viewBox="0 0 340 190" role="img" aria-label="犬と猫のベン図"><rect x="4" y="4" width="332" height="182" rx="10"/><circle cx="130" cy="100" r="66" class="${hi==="a"?"hi":""}"/><circle cx="210" cy="100" r="66"/><g><text x="92" y="26">犬 70</text><text x="248" y="26">猫 55</text><text x="98" y="106" class="b">${a}</text><text x="170" y="106" class="b">${b}</text><text x="242" y="106" class="b">${c}</text><text x="304" y="172" class="b">${d}</text></g></svg>`;
+const region=lab=>{const X=v=>40+v*22,Y=v=>250-v*22,pt=[[3,8,"イ",-14,-6],[6,8,"ロ",8,-8],[10,4,"ハ",14,-4],[10,2,"ニ",14,14],[3,2,"ホ",-14,14]];
+return `<svg class="fig" viewBox="0 0 340 290" role="img" aria-label="条件を満たす領域のグラフ。頂点はイ(3,8)、ロ(6,8)、ハ(10,4)、ニ(10,2)、ホ(3,2)"><path d="M40 20V250H325"/><polygon class="hi" points="${pt.map(p=>X(p[0])+","+Y(p[1])).join(" ")}"/>${[3,6,10].map(v=>`<text x="${X(v)}" y="268">${v}</text>`).join("")}${[2,4,8].map(v=>`<text x="26" y="${Y(v)+5}">${v}</text>`).join("")}<text x="296" y="284">Aの個数 x</text><text x="62" y="16">Bの個数 y</text>${pt.map(p=>`<circle class="dot" cx="${X(p[0])}" cy="${Y(p[1])}" r="4"/><text class="b" x="${X(p[0])+p[3]}" y="${Y(p[1])+p[4]}">${p[2]}</text>`).join("")}${lab?`<text class="b" x="262" y="96">x＋y＝14</text>`:""}</svg>`};
+const flow=(p,q,r,s)=>`<svg class="fig" viewBox="0 0 340 150" role="img" aria-label="PからRへ比率a、QからRへ比率b、RからSへ比率cで商品が流れる図"><path d="M48 32L158 68M48 118L158 82M196 75H286"/><path class="ah" d="M158 68l-11 1 4-10zM158 82l-7 9-4-10zM286 75l-10-5v10z"/><text class="b" x="30" y="34">P</text><text class="b" x="30" y="126">Q</text><text class="b" x="177" y="81">R</text><text class="b" x="304" y="81">S</text><text x="106" y="38">${p}</text><text x="106" y="124">${q}</text><text x="238" y="64">${r}</text>${s||""}</svg>`;
+const circ=(a,b,c,m,n,t)=>`<svg class="fig" viewBox="0 0 370 160" role="img" aria-label="S1とS2が装置Qに入り、その出力が装置Pに入り、Pの出力とS3が2つ目の装置Qに入ってTが出る回路図"><path d="M52 30H88M52 62H88M124 46H160M196 46H236V72H252M52 122H236V96H252M288 84H324"/><rect x="88" y="22" width="36" height="48"/><rect x="160" y="28" width="36" height="36"/><rect x="252" y="60" width="36" height="48"/><text class="b" x="106" y="52">Q</text><text class="b" x="178" y="52">P</text><text class="b" x="270" y="90">Q</text><text x="30" y="35">S₁ ${a}</text><text x="30" y="67">S₂ ${b}</text><text x="30" y="127">S₃ ${c}</text><text class="b v" x="142" y="38">${m}</text><text class="b v" x="216" y="38">${n}</text><text class="b" x="346" y="89">T ${t}</text></svg>`;
+
+const P=[
+{id:"zuhyo",name:"図表の読み取り",tag:ALL,sign:"表が2つ出てきて、<b>「全体の何％か」</b>を求める問題",
+intro:"図表の問題は、数字が多くて圧倒されやすいところです。でも、実際に使う数字はほんの一部です。必要な行だけに印をつけてから計算しましょう。",
+prob:`<p>ある会社の3つの支店で通勤手段を調べた。表1は支店ごとの割合、表2は会社全体の社員数に占める各支店の割合である。</p>
+<table><caption>表1　支店ごとの通勤手段</caption><tr><th></th><th>東店</th><th>西店</th><th>南店</th></tr><tr><th>電車</th><td>50%</td><td>40%</td><td>60%</td></tr><tr><th>バス</th><td>20%</td><td>35%</td><td>10%</td></tr><tr><th>自転車</th><td>30%</td><td>25%</td><td>30%</td></tr><tr><th>計</th><td>100%</td><td>100%</td><td>100%</td></tr></table>
+<table><caption>表2　社員数の割合</caption><tr><th>東店</th><th>西店</th><th>南店</th><th>計</th></tr><tr><td>40%</td><td>20%</td><td>40%</td><td>100%</td></tr></table>
+<p class="q">バスで通勤している社員は、会社全体の何％か。</p>`,
+choices:["17%","19%","21.7%","22%","65%"],ans:1,
+imp:["聞かれている<b>行・列だけ</b>に印をつける","％どうしは<b>もとになる全体が同じ</b>ときだけ足せる","全体に対する割合＝<b>支店の割合×支店の中での割合</b>"],
+steps:[
+{t:"使う数字だけを抜き出す",pop:"いらない行は見なくて大丈夫です",b:`<p>聞かれているのは「バス」です。表1のバスの行と、表2だけを使います。</p><table><tr><th></th><th>東店</th><th>西店</th><th>南店</th></tr><tr><th>バス（表1）</th><td>20%</td><td>35%</td><td>10%</td></tr><tr><th>社員数（表2）</th><td>40%</td><td>20%</td><td>40%</td></tr></table>`,
+q:"表1の「東店のバス20％」は、何の20％？",o:["会社全体の社員の20％","バス通勤の人の20％","東店の社員の20％"],a:2,ok:"その通りです。支店ごとに「もとになる全体」が違います。",ng:"表1は支店ごとに計が100％です。縦の合計を見てください。"},
+{t:"会社全体に対する割合に直す",pop:"「の」は、かけ算に直します",b:`<p>「会社の40％<span class="mark">の</span>20％」なので、かけ算をします。</p><p>東店：0.4×0.2＝<b>0.08</b><br>西店：0.2×0.35＝<b>？</b><br>南店：0.4×0.1＝<b>0.04</b></p>`,
+q:"西店のバス通勤は、会社全体のどれだけ？",o:["0.07（7％）","0.55（55％）","0.7（70％）"],a:0,ok:"これで3つとも「会社全体に対する割合」にそろいました。",ng:"0.2×0.35 を計算してみましょう。2×35＝70 で、小数点以下は3けたです。"},
+{t:"そろった割合を足す",pop:"もとが同じになったので足せます",b:`<p>0.08＋0.07＋0.04 を計算します。</p><p>計算が不安なときは、会社全体を<span class="mark">100人</span>と考えると、東店40人のうち8人、西店20人のうち7人、南店40人のうち4人です。</p>`,
+q:"会社全体を100人とすると、バス通勤は何人？",o:["17人","19人","65人"],a:1,ok:"よくできました。100人中19人なので19％です。",ng:"8人＋7人＋4人を計算してみましょう。"}],
+end:"答えは<b>19％</b>です。（20＋35＋10）÷3＝21.7％とするのがいちばん多い間違いです。支店ごとに人数が違うので、単純に平均することはできません。"},
+
+{id:"shugo",name:"集合",tag:ALL,sign:"「両方に当てはまる人」「どちらでもない人」の<b>人数</b>を求める問題",
+intro:"集合の問題は、ベン図をかけば半分解けたようなものです。丸を2つ重ねてかき、真ん中の「両方」から数字を入れていきましょう。",
+prob:`<p>200人にペットについてたずねたところ、次の結果になった。</p><ul class="cond"><li>犬を飼っている人　70人</li><li>猫を飼っている人　55人</li><li>犬と猫の両方を飼っている人　20人</li></ul><p class="q">犬も猫も飼っていない人は何人か。</p>`,
+choices:["55人","75人","85人","95人","105人"],ans:3,
+imp:["<b>ベン図</b>をかき、真ん中の<b>「両方」から先に</b>書く","「犬70人」には<b>両方の人も含まれる</b>","少なくとも一方＝<b>A＋B−両方</b>"],
+steps:[
+{t:"ベン図をかいて「両方」を入れる",pop:"真ん中から書くのがコツです",b:venn("？",20,"？","？","a")+`<p>「犬を飼っている70人」は、左の丸<b>全部</b>の人数です。真ん中の20人も含まれています。</p>`,
+q:"犬だけを飼っている人は何人？",o:["50人","70人","90人"],a:0,ok:"70−20＝50人です。",ng:"左の丸全体が70人で、そのうち20人は猫も飼っています。"},
+{t:"丸の中の人数をまとめる",pop:"重なりは1回だけ数えます",b:venn(50,20,35,"？")+`<p>猫だけは 55−20＝35人です。丸の中の合計は、50＋20＋35 で求められます。公式なら 70＋55−20 です。</p>`,
+q:"犬か猫の少なくとも一方を飼っている人は何人？",o:["125人","105人","85人"],a:1,ok:"その通りです。70＋55だと両方の20人を2回数えてしまうので、1回分を引きます。",ng:"50＋20＋35 を計算してみましょう。"},
+{t:"全体から引く",pop:"残りが「どちらでもない」人です",b:venn(50,20,35,"200−105")+`<p>四角の中で丸の外にいる人が、求める人です。</p>`,
+q:"丸の外にいる人数を求める式は？",o:["200−125","200−105","200−70−55−20"],a:1,ok:"よくできました。200−105＝95人です。",ng:"ステップ2で求めた「丸の中の合計」を、全体の200人から引きます。"}],
+end:"答えは<b>95人</b>です。200−70−55＝75人とすると、両方の20人を2回引いてしまいます。図をかけば、この間違いを防げます。"},
+
+{id:"junretsu",name:"場合の数（並べ方）",tag:ALL,sign:"「何通りの整数ができるか」「何通りの並べ方があるか」など、<b>順番が関係する</b>問題",
+intro:"並べ方の問題は、枠をかいて「ここに入るのは何通り？」と順番に考えます。条件のきびしい枠から決めるのが、いちばんのポイントです。",
+prob:`<p>1、2、3、4、5の数字が1つずつ書かれた5枚のカードがある。この中から3枚を選んで並べ、3けたの整数を作る。</p><p class="q">偶数は全部で何通りできるか。</p>`,
+choices:["12通り","20通り","24通り","36通り","60通り"],ans:2,
+imp:["枠をかき、<b>条件のある枠から先に</b>決める","1枚使うと、次に選べるカードは<b>1枚減る</b>","「かつ（続けて決める）」は<b>かけ算</b>、「または」は<b>足し算</b>"],
+steps:[
+{t:"条件のある枠を見つける",pop:"偶数かどうかは一の位で決まります",b:`<div class="slots"><span><small>百</small>　</span><span><small>十</small>　</span><span class="on"><small>一</small>？</span></div><p>偶数になるのは、一の位が偶数のときです。百の位や十の位は何でもかまいません。</p>`,
+q:"一の位に入れられるカードは何通り？",o:["2通り（2、4）","3通り（1、3、5）","5通り（どれでも）"],a:0,ok:"その通りです。先に一の位を決めてしまいましょう。",ng:"1〜5の中にある偶数を探してください。"},
+{t:"残りの枠を順に決める",pop:"使ったカードはもう使えません",b:`<div class="slots"><span class="on"><small>百</small>？</span><span><small>十</small>　</span><span><small>一</small>2通り</span></div><p>一の位で1枚使ったので、残りは4枚です。百の位を決めると、十の位に使えるのはさらに1枚減ります。</p>`,
+q:"百の位・十の位は、それぞれ何通り？",o:["5通り・4通り","4通り・4通り","4通り・3通り"],a:2,ok:"1枚ずつ減っていきます。",ng:"一の位で1枚使ったあとの枚数から始めてください。"},
+{t:"かけ算でまとめる",pop:"続けて決めるときは、かけ算です",b:`<div class="slots"><span class="on"><small>百</small>4通り</span><span class="on"><small>十</small>3通り</span><span class="on"><small>一</small>2通り</span></div><p>一の位のそれぞれに対して百の位が4通り、そのそれぞれに対して十の位が3通りあります。</p>`,
+q:"全部で何通りかを求める式は？",o:["2＋4＋3","2×4×3","5×4×3"],a:1,ok:"よくできました。2×4×3＝24通りです。",ng:"5×4×3は奇数も含めた数です。偶数の条件を使った数でかけ算をしましょう。"}],
+end:"答えは<b>24通り</b>です。全部の並べ方は5×4×3＝60通りで、偶数は5枚中2枚なので60×2/5＝24。こう考えても同じ答えになり、検算に使えます。"},
+
+{id:"kumi",name:"場合の数（組み合わせ）",tag:ALL,sign:"「〇人選ぶ」「少なくとも1人」など、<b>順番が関係しない</b>選び方の問題",
+intro:"「少なくとも」という言葉を見つけたら、反対の場合を考えるのが近道です。全体から反対の場合を引く方法を、余事象といいます。",
+prob:`<p>男性4人、女性5人の合わせて9人の中から、委員を3人選ぶ。</p><p class="q">男性が少なくとも1人含まれる選び方は何通りあるか。</p>`,
+choices:["10通り","40通り","74通り","80通り","84通り"],ans:2,
+imp:["選ぶだけなら<b>組み合わせ（C）</b>、並べるなら順列","<b>「少なくとも」</b>を見たら<b>全体−反対の場合</b>","9人から3人＝<b>(9×8×7)÷(3×2×1)</b>　上も下も3個ずつかける"],
+steps:[
+{t:"反対の場合を考える",pop:"「少なくとも」は反対から攻めます",b:`<p>「男性が少なくとも1人」には、男性1人・2人・3人の3つの場合があります。全部計算するのは大変です。</p>${seg([[1,"男0人",1],[1,"男1人"],[1,"男2人"],[1,"男3人"]])}<p>反対の場合は、色のついた1つだけです。</p>`,
+q:"「男性が少なくとも1人」の反対は？",o:["3人とも男性","3人とも女性","女性が1人だけ"],a:1,ok:"その通りです。男性が0人、つまり全員女性の場合です。",ng:"「男性が1人もいない」とき、選ばれた3人はどうなりますか？"},
+{t:"全体の選び方を求める",pop:"上も下も3個ずつかけます",b:`<p>9人から3人を選ぶ組み合わせです。</p><p>₉C₃ ＝ ${F("9×8×7","3×2×1")} ＝ ${F("504","6")} ＝ ？</p>`,
+q:"9人から3人を選ぶ方法は何通り？",o:["84通り","252通り","504通り"],a:0,ok:"504は並べ方の数なので、並び順の6通りで割っています。",ng:"504÷6 を計算してみましょう。"},
+{t:"全体から反対の場合を引く",pop:"最後の引き算を忘れずに",b:`<p>3人とも女性になるのは、女性5人から3人を選ぶ場合です。</p><p>₅C₃ ＝ ${F("5×4×3","3×2×1")} ＝ <b>10通り</b></p>`,
+q:"求める選び方を計算する式は？",o:["84＋10","84−10","84×10"],a:1,ok:"よくできました。84−10＝74通りです。",ng:"全体の中から、全員女性の場合を取り除きます。"}],
+end:"答えは<b>74通り</b>です。そのまま数えても、男1人（4×10＝40）＋男2人（6×5＝30）＋男3人（4）＝74となり、一致します。"},
+
+{id:"kakuritsu",name:"確率",tag:ALL,sign:"くじ・カード・サイコロで<b>「〜になる確率はいくらか」</b>を求める問題",
+intro:"確率は、起こる場面を言葉で書き出してから計算しましょう。「引いたくじを戻すかどうか」は必ず確認してください。",
+prob:`<p>10本のくじの中に当たりが3本ある。PとQの2人がこの順に1本ずつ引く。引いたくじはもとに戻さない。</p><p class="q">2人のうち、どちらか1人だけが当たる確率はいくらか。</p>`,
+choices:[F(1,15),F(7,30),F(21,50),F(7,15),F(8,15)],ans:3,
+imp:["起こる場面を<b>言葉で全部</b>書き出す","<b>戻さない</b>くじは、2人目の<b>分母が1減る</b>","続けて起こるなら<b>かけ算</b>、別々の場面は<b>足し算</b>"],
+steps:[
+{t:"起こる場面を書き出す",pop:"計算の前に、まず言葉にします",b:`<p>「1人だけ当たる」とは、どんな場面でしょうか。</p><table><tr><th>P</th><th>Q</th><th>1人だけ？</th></tr><tr><td>当たり</td><td>当たり</td><td class="ng">×</td></tr><tr><td>当たり</td><td>はずれ</td><td class="ok">○</td></tr><tr><td>はずれ</td><td>当たり</td><td class="ok">○</td></tr><tr><td>はずれ</td><td>はずれ</td><td class="ng">×</td></tr></table>`,
+q:"「1人だけ当たる」場面はいくつある？",o:["1つ","2つ","3つ"],a:1,ok:"その通りです。この2つを別々に計算します。",ng:"表の○の数を数えてみましょう。"},
+{t:"1つ目の場面の確率を求める",pop:"2人目は、くじが1本減っています",b:`<p>Pが当たり、Qがはずれる場面です。</p><p>P：10本中、当たりは3本 → ${F(3,10)}<br>Q：Pが1本引いたので、残りは9本。はずれは7本のまま → ？</p>`,
+q:"このとき、Qがはずれる確率は？",o:[F(7,10),F(6,9),F(7,9)],a:2,ok:"分母だけが9に変わります。",ng:"残りのくじは9本です。Pは当たりを引いたので、はずれは減っていません。"},
+{t:"2つの場面を足す",pop:"別々の場面は足し算です",b:`<p>①Pだけ当たり：${F(3,10)} × ${F(7,9)} ＝ ${F(21,90)}</p><p>②Qだけ当たり：${F(7,10)} × ${F(3,9)} ＝ ${F(21,90)}</p>`,
+q:"①と②を合わせた確率は？",o:[F(42,90),F(21,90),F(21,180)],a:0,ok:"よくできました。約分すると7/15です。",ng:"分母はそのままで、分子どうしを足します。"}],
+end:`答えは<b>${F(7,15)}</b>です。42と90を6で割ると7と15になります。①だけで終わって7/30としないように、「場面はいくつあるか」を最初に書いておきましょう。`},
+
+{id:"waribiki",name:"料金の割引",tag:ALL,sign:"「〇人を超えた分は△％引き」のように、<b>途中から料金が変わる</b>問題",
+intro:"料金の割引は、「割引されない人」と「割引される人」を線で分けるのがコツです。全員が割引になるわけではない点に気をつけましょう。",
+prob:`<p>ある美術館の入館料は1人800円である。団体で入館する場合、30人を超えた分の人については25％引きになる。</p><p class="q">50人の団体で入館すると、入館料の総額はいくらか。</p>`,
+choices:["30000円","32000円","34000円","36000円","38000円"],ans:3,
+imp:["<b>割引なし</b>の人と<b>割引あり</b>の人に分ける","「30人を<b>超えた分</b>」は<b>31人目から</b>","25％引き＝<b>×0.75</b>（1−0.25）"],
+steps:[
+{t:"人数を2つに分ける",pop:"線分図で区切りましょう",b:seg([[30,"30人<br>割引なし"],[20,"？人<br>25％引き",1]])+`<p>50人のうち、はじめの30人は通常料金です。割引になるのは30人を超えた分だけです。</p>`,
+q:"割引料金になるのは何人？",o:["20人","21人","50人"],a:0,ok:"31人目から50人目までの20人です。",ng:"50−30 を計算してみましょう。"},
+{t:"割引後の料金を求める",pop:"25％引きは、残りの75％を払います",b:`<p>25％引きなので、払うのは 100−25＝75％ です。</p><p>800×0.75＝？</p>`,
+q:"割引後の1人分の料金は？",o:["200円","600円","775円"],a:1,ok:"その通りです。200円は「安くなる金額」のほうです。",ng:"800円の25％は200円です。800円から200円を引いてみましょう。"},
+{t:"それぞれ計算して合計する",pop:"最後に2つを足します",b:`<p>割引なし：800×30＝<b>24000円</b><br>割引あり：600×20＝<b>12000円</b></p>`,
+q:"総額を求める式は？",o:["600×50","24000＋12000","24000−12000"],a:1,ok:"よくできました。総額は36000円です。",ng:"割引なしの人の分と、割引ありの人の分を合わせます。"}],
+end:"答えは<b>36000円</b>です。割引額から考えても、800×50＝40000円から、200円×20人＝4000円を引いて36000円となります。検算にぴったりの方法です。"},
+
+{id:"soneki",name:"損益算",tag:ALL,sign:"<b>仕入れ値・定価・売値・利益</b>が出てくる問題",
+intro:"損益算は、言葉の意味さえわかれば怖くありません。わからない仕入れ値をxとおいて、定価、売値、利益の順に書いていきましょう。",
+prob:`<p>ある商品に、仕入れ値の3割の利益を見込んで定価をつけた。しかし売れなかったため、定価の1割引で売ったところ、利益は340円だった。</p><p class="q">この商品の仕入れ値はいくらか。</p>`,
+choices:["1700円","2000円","2380円","2600円","3400円"],ans:1,
+imp:["<b>仕入れ値をx</b>とおき、定価→売値→利益の順に書く","3割の利益を<b>のせる</b>＝×1.3、1割<b>引き</b>＝×0.9","<b>利益＝売値−仕入れ値</b>"],
+steps:[
+{t:"定価を式で表す",pop:"わからない仕入れ値をxにします",b:`<p>仕入れ値をx円とします。定価は、仕入れ値に3割の利益をのせた金額です。</p>${seg([[10,"仕入れ値 x"],[3,"利益 0.3x",1]])}`,
+q:"定価はどう表せる？",o:["0.3x 円","1.3x 円","x＋3 円"],a:1,ok:"その通りです。x＋0.3x＝1.3x です。",ng:"図の2つの部分を足してみましょう。0.3xは利益の部分だけです。"},
+{t:"売値を式で表す",pop:"割引は「定価」に対して行います",b:`<p>売値は、<span class="mark">定価</span>の1割引です。1割引は×0.9なので、</p><p>売値＝1.3x×0.9＝？</p>`,
+q:"売値はどう表せる？",o:["1.2x 円","0.9x 円","1.17x 円"],a:2,ok:"3割増しの1割引は「2割増し」にはなりません。",ng:"1.3×0.9 を計算してみましょう。13×9＝117 です。"},
+{t:"利益の式を立てて解く",pop:"利益＝売値−仕入れ値です",b:`<p>1.17x − x ＝ 340</p><p>0.17x ＝ 340<br>x ＝ 340÷0.17</p>`,
+q:"340÷0.17 は？　（両方を100倍すると 34000÷17）",o:["200","2000","20000"],a:1,ok:"よくできました。仕入れ値は2000円です。",ng:"34÷17＝2 です。34000÷17なら、0が3つつきます。"}],
+end:"答えは<b>2000円</b>です。検算すると、定価は2600円、売値は2340円、利益は340円で問題文と合います。"},
+
+{id:"bunkatsu",name:"分割払い",tag:ALL,sign:"「総額の〇分の△を支払った」「残りは総額のどれだけか」という<b>分数</b>の問題",
+intro:"金額が書かれていなくても心配いりません。総額を1とおけば解けます。分数が「総額の」なのか「残りの」なのかを、しっかり見分けましょう。",
+prob:`<p>ある人がパソコンを購入し、代金を3回に分けて支払うことにした。1回目に総額の${F(1,5)}を支払い、2回目に残額の${F(3,8)}を支払った。3回目に残りをすべて支払う。利子はかからないものとする。</p><p class="q">3回目に支払う金額は、総額のどれだけにあたるか。</p>`,
+choices:[F(3,10),F(17,40),F(1,2),F(3,5),F(5,8)],ans:2,
+imp:["<b>総額を1</b>とおいて線分図をかく","分数の前の言葉に注目。<b>「総額の」か「残額の」か</b>","残り＝<b>1−支払った分</b>"],
+steps:[
+{t:"総額を1とおいて残額を出す",pop:"金額が不明なら、全体を1にします",b:seg([[1,`1回目<br>${F(1,5)}`,1],[4,"残額 ？"]])+`<p>総額1から、1回目の分を引きます。</p>`,
+q:"1回目の支払い後の残額は、総額のどれだけ？",o:[F(1,5),F(4,5),F(5,8)],a:1,ok:"1−1/5＝4/5です。",ng:`1を${F(5,5)}と考えて、${F(1,5)}を引いてみましょう。`},
+{t:"2回目の支払いを「総額の」に直す",pop:"「残額の3/8」は、かけ算です",b:`<p>2回目は<span class="mark">残額（${F(4,5)}）の${F(3,8)}</span>なので、</p><p>${F(4,5)} × ${F(3,8)} ＝ ${F(12,40)} ＝ ？</p>`,
+q:"2回目の支払いは、総額のどれだけ？",o:[F(3,10),F(3,8),F(1,3)],a:0,ok:"その通りです。これで「総額の」にそろいました。",ng:"12と40を、どちらも4で割って約分しましょう。"},
+{t:"残りを求める",pop:"線分図の最後の部分です",b:seg([[2,`1回目<br>${F(2,10)}`],[3,`2回目<br>${F(3,10)}`],[5,"3回目<br>？",1]])+`<p>分母を10にそろえると、${F(1,5)}は${F(2,10)}です。</p>`,
+q:"3回目の支払いを求める式は？",o:[`1−${F(3,10)}`,`1−${F(2,10)}−${F(3,10)}`,`${F(2,10)}＋${F(3,10)}`],a:1,ok:"よくできました。5/10＝1/2です。",ng:"総額1から、1回目と2回目の両方を引きます。"}],
+end:`答えは<b>${F(1,2)}</b>です。${F(3,8)}をそのまま総額から引くと${F(17,40)}になってしまいます。総額を40万円などと仮定して、8万円、12万円、20万円と確かめる方法もおすすめです。`},
+
+{id:"shigoto",name:"仕事算",tag:ALL,sign:"「1人だと〇日かかる」「2人ですると何日か」という<b>作業</b>の問題",
+intro:"仕事算は、全体の仕事量を自分で決めてしまうのがコツです。かかる日数の最小公倍数にすると、分数を使わずに解けます。",
+prob:`<p>ある仕事を仕上げるのに、Pが1人ですると12日、Qが1人ですると24日かかる。はじめにPが1人で3日間働き、そのあと2人で一緒に働いて仕上げた。</p><p class="q">2人で一緒に働いたのは何日間か。</p>`,
+choices:["4日間","5日間","6日間","8日間","9日間"],ans:2,
+imp:["全体の仕事量を<b>日数の最小公倍数</b>とおく","<b>1日あたりの仕事量</b>＝全体÷日数","2人で働くと、1日あたりの仕事量は<b>足し算</b>"],
+steps:[
+{t:"全体の量と1日分を決める",pop:"12と24の最小公倍数を使います",b:`<p>全体の仕事量を<span class="mark">24</span>とおきます。</p><p>Pの1日分：24÷12＝<b>？</b><br>Qの1日分：24÷24＝<b>1</b></p>`,
+q:"Pの1日あたりの仕事量は？",o:["2","3","12"],a:0,ok:"Pは1日に2、Qは1日に1進めます。",ng:"24を12日で仕上げます。24÷12 を計算しましょう。"},
+{t:"残りの仕事量を求める",pop:"先に終わった分を引きます",b:seg([[6,"Pが3日<br>2×3＝6"],[18,"残り ？",1]])+`<p>全体24のうち、Pが3日間で6進めました。</p>`,
+q:"2人で働き始めるとき、残りの仕事量は？",o:["6","18","21"],a:1,ok:"その通りです。24−6＝18です。",ng:"1日に2ずつ3日間なので、進んだのは6です。"},
+{t:"2人の1日分で割る",pop:"2人の力を合わせます",b:`<p>2人で働くと、1日に 2＋1＝<b>3</b> 進みます。</p><p>残り18 ÷ 1日に3 ＝ ？</p>`,
+q:"何日間で終わる？",o:["6日間","9日間","18日間"],a:0,ok:"よくできました。2人で働いたのは6日間です。",ng:"18÷3 を計算してみましょう。"}],
+end:"答えは<b>6日間</b>です。検算すると、Pは3＋6＝9日で18、Qは6日で6、合計24になります。「全部で何日か」と聞かれたら9日なので、問われているものを最後に確認しましょう。"},
+
+{id:"hayasa",name:"速さ（時間と距離）",tag:ALL,sign:"出発時刻・到着時刻・距離から<b>時速や所要時間</b>を求める問題",
+intro:"速さの問題でいちばん多い失敗は、単位のずれです。時速を使うときは、「分」を「時間」に直してから計算しましょう。",
+prob:`<p>あるバスは、A町を9時10分に出発し、36km離れたB町に9時55分に到着した。帰りは同じ道を、行きの平均の速さより時速6km速い速さで走った。</p><p class="q">帰りにかかった時間は何分か。</p>`,
+choices:["36分","38分","40分","42分","45分"],ans:2,
+imp:["<b>速さ＝距離÷時間</b>、時間＝距離÷速さ、距離＝速さ×時間",`時速を使うなら、分は<b>÷60</b>して「時間」に直す`,"答える前に<b>単位</b>（分か時間か）を確認する"],
+steps:[
+{t:"行きの時間を「時間」に直す",pop:"分は60で割ります",b:`<p>9時10分から9時55分までは、<b>45分</b>です。時速を求めるので、「時間」に直します。</p><p>45分 ＝ ${F(45,60)} 時間 ＝ ？</p>`,
+q:"45分は何時間？",o:[`${F(3,4)}時間`,`${F(4,5)}時間`,"4.5時間"],a:0,ok:"45と60を15で割ると3/4です。",ng:"45と60を、どちらも15で割って約分しましょう。"},
+{t:"行きの時速を求める",pop:"分数で割るときは、ひっくり返します",b:`<p>速さ＝距離÷時間 なので、</p><p>36 ÷ ${F(3,4)} ＝ 36 × ${F(4,3)} ＝ ？</p>`,
+q:"行きの平均の速さは？",o:["時速27km","時速48km","時速54km"],a:1,ok:"その通りです。36÷3×4＝48です。",ng:"36÷3＝12、それを4倍します。"},
+{t:"帰りの時間を求めて「分」に直す",pop:"最後に単位をもどします",b:`<p>帰りの速さは 48＋6＝<b>時速54km</b>です。</p><p>時間＝36÷54＝${F(36,54)}＝${F(2,3)} 時間</p>`,
+q:`${F(2,3)}時間は何分？`,o:["20分","40分","67分"],a:1,ok:"よくできました。60×2/3＝40分です。",ng:"60分を3つに分けたうちの2つ分です。"}],
+end:"答えは<b>40分</b>です。行きの45分より少し短くなっているので、「速くなった分だけ短い」という感覚とも合います。大きさの見当をつける習慣が、ミスを減らします。"},
+
+{id:"oitsuki",name:"速さ（追いつき・出会い）",tag:ALL,sign:"「何分後に追いつくか」「何分後に出会うか」という<b>2人が動く</b>問題",
+intro:"2人が動く問題は、「2人の間の距離」だけに注目しましょう。同じ向きなら速さの差、向かい合うなら速さの和を使います。",
+prob:`<p>弟が家を出て、時速4.8kmで駅に向かって歩き始めた。その15分後に、兄が自転車で時速12kmの速さで弟を追いかけた。</p><p class="q">兄は、家を出てから何分後に弟に追いつくか。</p>`,
+choices:["6分後","8分後","10分後","12分後","15分後"],ans:2,
+imp:["はじめに<b>2人の間の距離</b>を求める","追いつく（同じ向き）＝<b>速さの差</b>で割る","出会う（向かい合う）＝<b>速さの和</b>で割る"],
+steps:[
+{t:"兄が出発するときの差を求める",pop:"弟は何km先にいるでしょうか",b:`<p>弟は15分（＝${F(1,4)}時間）先に歩いています。</p><p>4.8 × ${F(1,4)} ＝ ？ km</p>${seg([[1,"弟が先に進んだ距離 ？km",1],[2,""]])}`,
+q:"兄が家を出るとき、弟は何km先にいる？",o:["0.32km","1.2km","72km"],a:1,ok:"これが縮めなければならない距離です。",ng:"4.8÷4 を計算してみましょう。"},
+{t:"1時間に縮まる距離を求める",pop:"同じ向きは、速さの差です",b:`<p>兄は1時間に12km、弟は4.8km進みます。同じ向きなので、差の分だけ近づきます。</p>`,
+q:"2人の距離は、1時間に何km縮まる？",o:["7.2km","12km","16.8km"],a:0,ok:"その通りです。12−4.8＝7.2kmです。",ng:"弟も前に進んでいるので、兄の12kmがそのまま縮まるわけではありません。"},
+{t:"差を、縮まる速さで割る",pop:"「離れている距離÷縮まる速さ」です",b:`<p>1.2 ÷ 7.2 ＝ ${F(12,72)} ＝ ${F(1,6)} 時間</p>`,
+q:`${F(1,6)}時間は何分？`,o:["6分","10分","16分"],a:1,ok:"よくできました。兄は10分後に追いつきます。",ng:"60分を6で割ってみましょう。"}],
+end:"答えは<b>10分後</b>です。検算すると、兄は10分で2km、弟は15＋10＝25分で2km進んでいて、ぴったり重なります。1.2÷12＝6分とすると、弟が止まっていることになってしまいます。"},
+
+{id:"wariai",name:"割合・比",tag:ALL,sign:"「〜の〇％が△」が何度も出てきて、<b>別の見方の割合</b>を求める問題",
+intro:"割合だけで人数が書かれていないときは、全体を100人と決めてしまいましょう。％がそのまま人数になり、ぐっとわかりやすくなります。",
+prob:`<p>ある会社では、社員の40％が男性、60％が女性である。男性の45％、女性の20％が自転車で通勤している。</p><p class="q">自転車で通勤している社員のうち、男性の割合は何％か。</p>`,
+choices:["18%","30%","45%","60%","65%"],ans:3,
+imp:["人数が不明なら<b>全体を100人</b>と仮定する","<b>「〜の」「〜のうち」の前</b>にある言葉が、割り算の<b>下（分母）</b>","割合＝<b>部分÷もとになる全体</b>"],
+steps:[
+{t:"全体を100人として男女の人数を出す",pop:"％がそのまま人数になります",b:seg([[4,"男性 40人",1],[6,"女性 60人"]])+`<p>男性40人の45％が自転車で通勤しています。</p><p>40×0.45＝？</p>`,
+q:"自転車で通勤している男性は何人？",o:["18人","45人","22人"],a:0,ok:"45％は「男性の」45％なので、40人にかけます。",ng:"40×0.45 です。4×4.5 と考えると計算しやすくなります。"},
+{t:"表にまとめる",pop:"表にすると見落としが減ります",b:`<table><tr><th></th><th>男性</th><th>女性</th><th>計</th></tr><tr><th>自転車</th><td>18</td><td>60×0.2＝12</td><td class="mark">？</td></tr><tr><th>その他</th><td>22</td><td>48</td><td></td></tr><tr><th>計</th><td>40</td><td>60</td><td>100</td></tr></table>`,
+q:"自転車で通勤している社員は、全部で何人？",o:["12人","30人","65人"],a:1,ok:"その通りです。18＋12＝30人です。",ng:"自転車の行を横に足してみましょう。"},
+{t:"「もとになる全体」を見極めて割る",pop:"「〜のうち」の前が分母です",b:`<p>聞かれているのは「<span class="mark">自転車で通勤している社員のうち</span>、男性の割合」です。</p>`,
+q:"正しい式は？",o:["18÷100","18÷40","18÷30"],a:2,ok:"よくできました。18÷30＝0.6で、60％です。",ng:"「〜のうち」の前の言葉は「自転車で通勤している社員」です。その人数で割ります。"}],
+end:"答えは<b>60％</b>です。18÷100は「社員のうち」、18÷40は「男性のうち」の割合です。同じ18人でも、何で割るかによって答えが変わります。"},
+
+{id:"seisan",name:"代金の精算",tag:ALL,sign:"立て替えたお金を<b>同じ負担額にそろえる</b>（割り勘にする）問題",
+intro:"代金の精算は、割り勘の計算です。まず1人分の負担額を出しましょう。多く払った人は受け取り、少ない人は支払います。",
+prob:`<p>P、Q、Rの3人で、友人の送別会を開いた。花束の代金4500円をPが、ケーキの代金2700円をQが支払い、Rはまだ何も支払っていない。</p><p class="q">3人の負担額を同じにするには、Rは誰にいくら支払えばよいか。</p>`,
+choices:["Pに1800円、Qに600円","Pに2100円、Qに300円","Pに2100円、Qに600円","Pに2400円、Qに300円","Pに2400円だけ"],ans:1,
+imp:["まず<b>1人分＝合計÷人数</b>を出す","<b>払った額−1人分</b>＝受け取る額","精算後は、<b>受け取る額の合計＝支払う額の合計</b>になる"],
+steps:[
+{t:"1人分の負担額を出す",pop:"何よりも先に、1人分を求めます",b:`<p>合計：4500＋2700＋0＝<b>7200円</b></p><p>Rはまだ払っていませんが、負担する1人として数えます。</p>`,
+q:"1人分の負担額は？",o:["2400円","3600円","7200円"],a:0,ok:"7200÷3＝2400円です。",ng:"Rも入れた3人で割りましょう。"},
+{t:"払いすぎた額を求める",pop:"1人分との差を見ます",b:`<table><tr><th></th><th>払った額</th><th>1人分</th><th>差</th></tr><tr><th>P</th><td>4500</td><td>2400</td><td class="mark">？</td></tr><tr><th>Q</th><td>2700</td><td>2400</td><td>＋300</td></tr><tr><th>R</th><td>0</td><td>2400</td><td>−2400</td></tr></table>`,
+q:"Pはいくら払いすぎている？",o:["1800円","2100円","2400円"],a:1,ok:"その通りです。4500−2400＝2100円です。",ng:"Pが払った額から、1人分を引いてみましょう。"},
+{t:"誰に渡すかを決めて確かめる",pop:"プラスの人が受け取ります",b:`<p>Pは2100円、Qは300円を受け取れば、2人とも負担額が2400円になります。</p>`,
+q:"Rが支払う合計額は？",o:["1800円","2400円","2700円"],a:1,ok:"よくできました。2100＋300＝2400円で、Rの1人分とぴったり合います。",ng:"2100＋300 を計算して、1人分と比べてみましょう。"}],
+end:"答えは<b>Pに2100円、Qに300円</b>です。「受け取る額の合計」と「支払う額の合計」がどちらも2400円になることを確かめると、計算ミスにすぐ気づけます。"},
+
+{id:"shiryo",name:"資料の読み取り",tag:"テストセンター",sign:"料金表や利用規則を読み、<b>内容と合う記述</b>を選ぶ問題",
+intro:"資料の読み取りは、例外の条件が勝負どころです。「ただし」「〜のみ」「〜を超えた分」という言葉に、先に線を引いておきましょう。",
+prob:`<p>ある貸会議室の利用料金は、次のように決められている。</p><table><tr><th>1時間あたり</th><th>小会議室</th><th>大会議室</th></tr><tr><th>平日</th><td>1000円</td><td>1800円</td></tr><tr><th>土日祝</th><td>1300円</td><td>2200円</td></tr></table><ul class="cond"><li>続けて3時間を超えて利用する場合、3時間を超えた分の料金は半額になる。</li><li>会員は、平日に限り、料金の合計から10％引きになる。</li></ul>
+<p class="q">資料の内容と一致するものは、ア〜ウのうちどれか。</p><ul class="opts"><li>ア　非会員が平日に小会議室を4時間続けて利用すると、3500円である</li><li>イ　会員が土曜日に大会議室を2時間利用すると、3960円である</li><li>ウ　会員が平日に大会議室を3時間利用すると、4860円である</li></ul>`,
+choices:AIU,ans:4,
+imp:["<b>「ただし」「限り」「超えた分」</b>に先に印をつける","記述ごとに<b>会員か・曜日・部屋・時間</b>をメモする","基本料金を出してから、<b>あとで割引</b>を当てはめる"],
+steps:[
+{t:"アを確かめる",pop:"「3時間を超えた分」だけが半額です",b:`<p>メモ：<span class="mark">非会員・平日・小・4時間</span></p>${seg([[3,"はじめの3時間<br>1000円×3"],[1,"4時間目<br>半額",1]])}<p>3000円 ＋ 4時間目の料金</p>`,
+q:"4時間目の料金は？",o:["500円","1000円","2000円"],a:0,ok:"3000＋500＝3500円なので、アは資料と一致します。",ng:"半額になるのは4時間目の1時間分だけです。1000円の半分はいくらですか？"},
+{t:"イを確かめる",pop:"会員割引は、いつ使えるでしょうか",b:`<p>メモ：<span class="mark">会員・土曜・大・2時間</span></p><p>基本料金：2200×2＝4400円</p><p>3960円は、4400円の10％引きの金額です。</p>`,
+q:"土曜日に、会員の10％引きは使える？",o:["使える","使えない"],a:1,ok:"その通りです。割引は平日に限るので、料金は4400円です。イは一致しません。",ng:"会員についての条件を、もう一度読んでみましょう。「平日に限り」とあります。"},
+{t:"ウを確かめる",pop:"ちょうど3時間は「超えて」いません",b:`<p>メモ：<span class="mark">会員・平日・大・3時間</span></p><p>1800×3＝5400円。ちょうど3時間なので、半額の部分はありません。平日の会員なので10％引きが使えます。</p>`,
+q:"5400円の10％引きは？",o:["540円","4860円","5390円"],a:1,ok:"よくできました。5400×0.9＝4860円で、ウは資料と一致します。",ng:"5400円の10％は540円です。それを5400円から引きましょう。"}],
+end:"一致するのは<b>アとウ</b>です。イのように、会員だからと反射的に割引してしまう引っかけがよく出ます。例外の条件は、毎回資料に戻って確認しましょう。"},
+
+{id:"chobun",name:"長文読み取り計算",tag:"テストセンター",sign:"文章の中から数字を拾い、<b>割合や数量を計算</b>する問題",
+intro:"長い文章でも、使う数字は2つか3つです。先に設問を読んで、何を探すのかを決めてから本文を読みましょう。",
+prob:`<p class="read">ある市の図書館では、2023年度の貸出冊数が24万冊だった。利用登録者は6万人で、開館日数は290日である。貸出のうち児童書は8万冊で、全体の3分の1を占めていた。翌2024年度は、読み聞かせ会を増やしたことなどから、貸出冊数は全体で前年度より5％増えた。なかでも児童書の伸びが大きく、9万冊に達した。一方、雑誌の貸出は前年度を下回った。</p><p style="font-size:14px;color:var(--sub);margin:0">（文章と数値は、この教材のための架空のものです）</p><p class="q">2024年度の貸出冊数全体に占める児童書の割合は、およそどれだけか。</p>`,
+choices:["約33％","約36％","約38％","約40％"],ans:1,
+imp:["<b>設問を先に読み</b>、探す数字を決める","<b>いつの・何の</b>数字かをメモする（年度の取り違えに注意）","5％増＝<b>×1.05</b>"],
+steps:[
+{t:"設問から必要な数字を決める",pop:"本文より先に、設問を読みます",b:`<p>求めるもの：<span class="mark">2024年度</span>の 児童書÷全体</p><table><tr><th></th><th>全体</th><th>児童書</th></tr><tr><th>2023年度</th><td>24万冊</td><td>8万冊</td></tr><tr><th>2024年度</th><td class="mark">？</td><td>9万冊</td></tr></table>`,
+q:"割り算の前に、まだ求めなければならないものは？",o:["2023年度の児童書の冊数","2024年度の全体の冊数","1日あたりの貸出冊数"],a:1,ok:"その通りです。登録者数や開館日数は使いません。",ng:"表の「？」になっているところを見てください。"},
+{t:"2024年度の全体を計算する",pop:"5％増は、1.05をかけます",b:`<p>「全体で前年度より5％増えた」とあるので、</p><p>24万×1.05＝？</p>`,
+q:"2024年度の全体の冊数は？",o:["24.5万冊","25.2万冊","29万冊"],a:1,ok:"24万の5％は1.2万なので、25.2万冊です。",ng:"24万の10％は2.4万、5％はその半分の1.2万です。24万に足しましょう。"},
+{t:"割合を計算する",pop:"同じ年度の数字どうしで割ります",b:`<p>9万÷25.2万＝9÷25.2＝0.357…</p><p>選択肢が離れていないので、小数第3位まで計算して選びます。</p>`,
+q:"0.357… は、およそ何％？",o:["約3.6％","約36％","約38％"],a:1,ok:"よくできました。100倍して35.7％、およそ36％です。",ng:"小数を100倍すると％になります。"}],
+end:"答えは<b>約36％</b>です。前年度の24万冊で割ると37.5％（約38％）、2023年度どうしで計算すると約33％になります。どちらも年度の取り違えをねらった選択肢です。"},
+
+{id:"seisuu",name:"整数の推測",tag:"WEBテスティング",sign:"「〇で割ると△余る」など、<b>条件に合う整数</b>を求める問題",
+intro:"余りの問題は、「あといくつあれば割り切れるか」と考えると、すっきり解けます。困ったら書き出す方法もありますので、安心してください。",
+prob:`<p>6で割ると4余り、8で割ると6余る2けたの正の整数がある。</p><p class="q">この条件に合う整数のうち、最も大きいものはいくつか。</p>`,
+choices:["22","46","70","94","98"],ans:3,
+imp:["<b>あといくつで割り切れるか</b>（割る数−余り）を調べる","不足が同じなら、<b>公倍数−不足分</b>が答えの候補","公倍数は<b>最小公倍数の倍数</b>"],
+steps:[
+{t:"あといくつで割り切れるかを考える",pop:"余りではなく「足りない数」を見ます",b:`<p>6で割ると4余る → あと 6−4＝<b>2</b> で割り切れる<br>8で割ると6余る → あと 8−6＝<b>？</b> で割り切れる</p>`,
+q:"8で割ると6余る数は、あといくつで割り切れる？",o:["1","2","6"],a:1,ok:"どちらも「あと2」で割り切れます。",ng:"割る数から余りを引きます。8−6 はいくつですか？"},
+{t:"公倍数を使って候補の形を決める",pop:"2を足すと、6でも8でも割り切れます",b:`<p>求める数に2を足すと、6と8の<span class="mark">公倍数</span>になります。</p><p>6の倍数：6、12、18、24…<br>8の倍数：8、16、24…</p>`,
+q:"6と8の最小公倍数は？",o:["14","24","48"],a:1,ok:"その通りです。求める数は「24の倍数−2」です。",ng:"6の倍数と8の倍数の両方に出てくる、最も小さい数を探しましょう。"},
+{t:"2けたで最大のものを選ぶ",pop:"24の倍数を順に並べます",b:`<table><tr><th>24の倍数</th><td>24</td><td>48</td><td>72</td><td>96</td><td>120</td></tr><tr><th>−2</th><td>22</td><td>46</td><td>70</td><td class="mark">？</td><td>118</td></tr></table>`,
+q:"2けたで最も大きいのは？",o:["70","94","118"],a:1,ok:"よくできました。96−2＝94です。",ng:"118は3けたです。その1つ前を計算してみましょう。"}],
+end:"答えは<b>94</b>です。94÷6＝15余り4、94÷8＝11余り6で、条件に合います。「最も小さいもの」と聞かれたら22です。問題文の最後までしっかり読みましょう。"},
+
+{id:"ryoiki",name:"グラフの領域",tag:"ペーパーテスト",sign:"条件を<b>グラフの範囲（領域）</b>で表し、点や境界線を答える問題",
+intro:"見た目はむずかしそうですが、条件を1つずつ式に直せば大丈夫です。「以上」「以下」を不等号にして、どの線に当たるかを確かめましょう。",
+prob:`<p>製品Aと製品Bを箱に詰める。個数について次の条件がある。</p><ul class="cond"><li>条件a　Aは3個以上</li><li>条件b　Aは10個以下</li><li>条件c　Bは2個以上</li><li>条件d　Bは8個以下</li><li>条件e　AとBの合計は14個以下</li></ul>${region()}<p>条件をすべて満たす範囲は、図の点イ、ロ、ハ、ニ、ホで囲まれた部分（境界線を含む）になる。Aは1個200円、Bは1個300円である。</p><p class="q">点イ〜ホのうち、合計金額が最も高くなるのはどれか。</p>`,
+choices:["点イ","点ロ","点ハ","点ニ","点ホ"],ans:1,
+imp:["文章の条件を<b>x、yの不等式</b>に直す","縦線は<b>x＝数</b>、横線は<b>y＝数</b>、斜めの線は<b>xとyの両方</b>が入る式","金額は<b>点の座標（x, y）</b>を読み取って代入する"],
+steps:[
+{t:"条件を不等式に直す",pop:"「以上」は≧、「以下」は≦です",b:`<p>Aの個数をx、Bの個数をyとします。</p><p>a：x≧3　　b：x≦10<br>c：y≧2　　d：y≦8<br>e：？</p>`,
+q:"条件e「AとBの合計は14個以下」を式にすると？",o:["x＋y≧14","x＋y≦14","xy≦14"],a:1,ok:"合計なので足し算、以下なので≦です。",ng:"「合計」は足し算です。「以下」はその数を含めて小さいことを表します。"},
+{t:"境界線と条件を対応させる",pop:"斜めの線が、合計の条件です",b:region(1)+`<p>縦の線はAの条件、横の線はBの条件です。残った斜めの線が条件eの境界線になります。</p>`,
+q:"条件eの境界線は、どの2点を通る？",o:["点イと点ロ","点ロと点ハ","点ハと点ニ"],a:1,ok:"その通りです。ロは6＋8＝14、ハは10＋4＝14で、確かに合計14です。",ng:"図の中で、斜めになっている線を探してください。"},
+{t:"座標を読んで金額を比べる",pop:"右上にある点だけ比べれば十分です",b:`<p>同じ値段なら、個数が多いほど高くなります。イはロより、ニはハより、どちらかの個数が少ないだけです。ホも同じように候補から外せます。残るのはロとハです。</p><p>点ロ（6, 8）：200×6＋300×8＝<b>？</b><br>点ハ（10, 4）：200×10＋300×4＝<b>3200円</b></p>`,
+q:"点ロの合計金額は？",o:["3000円","3400円","3600円"],a:2,ok:"よくできました。3600円の点ロが最も高くなります。",ng:"1200円＋2400円を計算してみましょう。"}],
+end:"答えは<b>点ロ</b>です。個数の合計はロもハも14個ですが、値段の高いBが多いロのほうが高くなります。全部計算するとイ3000円、ロ3600円、ハ3200円、ニ2600円、ホ1200円です。"},
+
+{id:"nagare",name:"物の流れと比率",tag:"ペーパーテスト",sign:"矢印の図と<b>a、b、cなどの比率</b>で、商品の流れを式にする問題",
+intro:"文字ばかりで戸惑いやすい問題ですが、ルールは2つだけです。矢印に沿って進むときはかけ算、合流するところは足し算です。",
+prob:`<p>業者Pが扱う商品のうち比率aが、業者Qが扱う商品のうち比率bが、業者Rに納入される。さらに、業者Rが扱う商品のうち比率cが、業者Sに納入される。Rが扱う商品は、PとQから納入されたものだけである。P、Q、R、Sは、それぞれの業者が扱う商品の数を表す。</p>${flow("a","b","c")}<p class="q">Sを表す式として正しいものは、ア〜ウのうちどれか。</p><ul class="opts"><li>ア　S＝aP＋bQ＋cR</li><li>イ　S＝c（aP＋bQ）</li><li>ウ　S＝acP＋bcQ</li></ul>`,
+choices:AIU,ans:5,
+imp:["矢印を進む＝<b>比率をかける</b>","矢印が合流する＝<b>足す</b>","迷ったら<b>具体的な数</b>を入れて確かめる"],
+steps:[
+{t:"合流する業者Rを式にする",pop:"合流するところは足し算です",b:flow("a","b","c")+`<p>PからRに入る数は aP、QからRに入る数は bQ です。</p>`,
+q:"Rを表す式は？",o:["R＝aP＋bQ","R＝abPQ","R＝P＋Q"],a:0,ok:"2つの流れがRで合流するので足します。",ng:"PとQの商品の全部ではなく、比率aと比率bの分だけがRに入ります。"},
+{t:"Sまで矢印をたどる",pop:"矢印を進んだら、かけ算です",b:`<p>Rの商品のうち、比率cがSに入ります。</p><p>S＝cR　ここに R＝aP＋bQ を代入すると<br>S＝<span class="mark">c（aP＋bQ）</span> → イと同じ形です。</p>`,
+q:"c（aP＋bQ）のかっこを外すと？",o:["acP＋bQ","acP＋bcQ","abcPQ"],a:1,ok:"その通りです。ウと同じ形なので、イとウは同じ式です。",ng:"cは、aPとbQの両方にかけます。"},
+{t:"具体的な数で確かめる",pop:"数を入れると安心です",b:flow("a=0.6","b=0.5","c=0.4")+`<p>P＝200個、Q＝300個とします。</p><p>R＝0.6×200＋0.5×300＝120＋150＝<b>270個</b><br>S＝0.4×270＝<b>？</b></p>`,
+q:"Sは何個？",o:["108個","270個","378個"],a:0,ok:"よくできました。アの式だと120＋150＋108＝378となり、Rより多くなってしまうので誤りです。",ng:"270×0.4 を計算してみましょう。27×4＝108 です。"}],
+end:"正しいのは<b>イとウ</b>です。かっこを外しただけで同じ式、という選択肢はよく出ます。片方が正しいとわかったら、もう一方も展開して確かめましょう。"},
+
+{id:"fn",name:"f(n)の式",tag:"ペーパーテスト",sign:"<b>f(n)＝f(n−1)＋…</b> という式で、〇年後の金額などを求める問題",
+intro:"f(n)は「n年後の値」につけた名前です。f(n−1)はその1年前の値、という意味になります。1年ずつ順番に計算すれば、必ずたどり着けます。",
+prob:`<p>あるサービスの月会費は、利用開始からn年後の金額f(n)円が次の式で決められている。</p><ul class="cond"><li>n＝0のとき　f(0)＝a　（aは利用開始時の月会費）</li><li>n＝1、2、3、…のとき　f(n)＝f(n−1)＋50n＋100</li></ul><p class="q">利用開始時の月会費が1000円のとき、3年後の月会費はいくらか。</p>`,
+choices:["1250円","1350円","1450円","1600円","1900円"],ans:3,
+imp:["f(n)は<b>「n年後の値」</b>、f(n−1)は<b>「その1年前の値」</b>","<b>f(0)→f(1)→f(2)→f(3)</b>と、1つずつ順に求める","nには<b>同じ数を全部の場所に</b>入れる"],
+steps:[
+{t:"式の意味をつかんでf(1)を求める",pop:"「前の年の金額＋増える分」です",b:`<p>f(0)＝1000 です。n＝1 を入れると、</p><p>f(1)＝f(0)＋50×1＋100<br>　　＝1000＋150＝？</p>`,
+q:"f(1)（1年後の月会費）は？",o:["1100円","1150円","1250円"],a:1,ok:"1年後は150円増えます。",ng:"50×1＋100＝150 を、1000に足しましょう。"},
+{t:"f(1)を使ってf(2)を求める",pop:"1つ前の答えを使います",b:`<p>n＝2 を入れます。</p><p>f(2)＝<span class="mark">f(1)</span>＋50×2＋100<br>　　＝1150＋？</p>`,
+q:"2年後に増える金額（50×2＋100）は？",o:["150円","200円","300円"],a:1,ok:"その通りです。f(2)＝1150＋200＝1350円です。",ng:"かけ算を先に計算します。50×2＝100、それに100を足します。"},
+{t:"f(3)を求める",pop:"同じことを、もう1回だけくり返します",b:`<table><tr><th>n</th><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>増える分</th><td>—</td><td>＋150</td><td>＋200</td><td>＋250</td></tr><tr><th>f(n)</th><td>1000</td><td>1150</td><td>1350</td><td class="mark">？</td></tr></table>`,
+q:"f(3)は？",o:["1500円","1550円","1600円"],a:2,ok:"よくできました。1350＋250＝1600円です。",ng:"f(2)の1350に、増える分の250を足しましょう。"}],
+end:"答えは<b>1600円</b>です。f(0)に n＝3 の分だけを足した1250円は、よくある間違いです。途中の1年後、2年後を飛ばさずに計算しましょう。"},
+
+{id:"sochi",name:"装置と回路",tag:"ペーパーテスト",sign:"0と1の信号が<b>装置を通って変わる</b>ルールから、出力を求める問題",
+intro:"装置の問題は、図の線の上に0か1を書き込んでいくだけで解けます。頭の中で済ませず、1か所ずつ書くことが正解への近道です。",
+prob:`<p>0または1の信号を変化させる2種類の装置がある。</p><ul class="cond"><li>装置P　0が入ると1を、1が入ると0を出す</li><li>装置Q　2つの信号が両方とも1のときだけ1を、それ以外は0を出す</li></ul><p>これらをつないで、次の回路を作った。</p>${circ("","","","","","")}<table><tr><th></th><th>S₁</th><th>S₂</th><th>S₃</th></tr><tr><th>ア</th><td>1</td><td>1</td><td>1</td></tr><tr><th>イ</th><td>1</td><td>0</td><td>1</td></tr><tr><th>ウ</th><td>0</td><td>0</td><td>0</td></tr></table><p class="q">表のア〜ウのように信号を入れたとき、Tが1になるのはどれか。</p>`,
+choices:["アだけ","イだけ","ウだけ","アとイ","アとウ","イとウ"],ans:1,
+imp:["ルールを<b>短い言葉でメモ</b>する（P＝反対、Q＝両方1で1）","<b>左から順に</b>、線の上に0か1を書く","Qは<b>0が1つでもあれば、必ず0</b>"],
+steps:[
+{t:"ルールを短く書きかえる",pop:"P＝反対、Q＝両方1なら1です",b:`<table><tr><th colspan="2">装置P</th></tr><tr><td>0 → 1</td><td>1 → 0</td></tr></table><table><tr><th colspan="4">装置Q</th></tr><tr><td>1と1 → 1</td><td>1と0 → ？</td><td>0と1 → 0</td><td>0と0 → 0</td></tr></table>`,
+q:"装置Qに1と0が入ると、何が出る？",o:["0","1"],a:0,ok:"0が1つでもあれば、Qの出力は0です。",ng:"装置Qが1を出すのは「両方とも1のときだけ」です。"},
+{t:"アを左から順に書き込む",pop:"線の上に、1つずつ書きます",b:circ(1,1,1,1,"？","")+`<p>1つ目のQには1と1が入るので、1が出ます。その1が装置Pに入ります。</p>`,
+q:"装置Pから出る信号は？",o:["0","1"],a:0,ok:"その通りです。最後のQには0と1が入るので、T＝0です。アは当てはまりません。",ng:"装置Pは、入った信号の反対を出します。"},
+{t:"イとウも書き込む",pop:"0が見えたら、Qはすぐに決まります",b:`<p>イ</p>${circ(1,0,1,0,1,"＝?")}<p>ウ</p>${circ(0,0,0,0,1,"＝0")}<p>ウは S₃ が0なので、最後のQに0が入り、T＝0 とすぐにわかります。</p>`,
+q:"イでは、最後のQに1と1が入る。Tは？",o:["0","1"],a:1,ok:"よくできました。Tが1になるのはイだけです。",ng:"装置Qは、両方とも1のときに何を出しますか？"}],
+end:"答えは<b>イだけ</b>です。最後の装置がQなので、S₃が0なら必ずT＝0になります。出口から逆に見ると、調べる手間を減らせます。"},
+];
+
+const K="spi-higengo-v1";
+let S={};
+try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+const st=id=>S[id]||(S[id]={open:1,q:{},fin:null});
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+let fresh=0;
+let cur=P.find(p=>"#"+p.id===location.hash)?.id||P[0].id;
+const nav=document.getElementById("nav"),app=document.getElementById("app");
+
+function renderNav(){
+nav.innerHTML=P.map((p,i)=>`<button data-go="${p.id}" aria-current="${p.id===cur}">${i+1}. ${p.name}${S[p.id]?.fin===p.ans?'<span class="ck">✓</span>':""}</button>`).join("");
+const G={};P.forEach((p,i)=>(G[p.tag]??=[]).push(`<button data-go="${p.id}">${i+1}. ${p.name}${S[p.id]?.fin===p.ans?'<span class="ck">✓</span>':""}</button>`));
+document.getElementById("list").innerHTML=Object.entries(G).map(([k,v])=>`<h3>${k}で出る問題</h3><div class="ch">${v.join("")}</div>`).join("");
+document.getElementById("cnt").textContent=`正解済み ${P.filter(p=>S[p.id]?.fin===p.ans).length}／${P.length}`;
+nav.querySelector('[aria-current=true]')?.scrollIntoView({block:"nearest",inline:"nearest"});
+}
+function metan(t){return `<div class="metan"><img class="face" src="sera-open.jpg" alt="セラ先生" width="150" height="150"><div class="bub"><span class="nm">四国めたん</span>${t}</div></div>`}
+
+function render(){
+const p=P.find(x=>x.id===cur),s=st(cur),idx=P.indexOf(p);
+const stepHtml=p.steps.map((x,i)=>{
+ const n=i+1,open=n<=s.open,ans=s.q[n];
+ if(!open)return `<section class="step locked"><div class="shead"><span class="num">ステップ${n}</span><h3>${x.t}</h3></div><div class="sbody"><button class="open" disabled>ステップ${n-1}の確認クイズに正解すると開きます</button></div></section>`;
+ return `<section class="step${fresh===n?" new":""}"><div class="shead"><span class="num">ステップ${n}</span><h3>${x.t}</h3></div><div class="sbody">
+ <span class="pop">${x.pop}</span>${x.b}
+ <div class="check"><p>${x.q}</p><div class="ch">${x.o.map((o,j)=>`<button data-s="${n}" data-o="${j}" class="${ans===j?(j===x.a?"good":"bad"):""}">${o}</button>`).join("")}</div>
+ <div class="fb ${ans==null?"":ans===x.a?"good":"bad"}" aria-live="polite">${ans==null?"":ans===x.a?"正解！ "+x.ok:"もう一度！ "+x.ng}</div></div></div></section>`}).join("");
+const allOk=p.steps.every((x,i)=>s.q[i+1]===x.a);
+app.innerHTML=`<div class="ptitle"><h2>パターン${idx+1}　${p.name}</h2><span>${p.tag}</span></div>
+<p class="sign">見分け方：${p.sign}</p>
+<div class="grid">
+<div class="card prob"><h3>例題</h3>${p.prob}</div>
+<div><div class="imp"><h3>【重要】解法ポイント</h3><ol>${p.imp.map(x=>`<li>${x}</li>`).join("")}</ol></div>${metan(p.intro)}</div>
+</div>
+<div class="steps">${stepHtml}</div>
+<div class="card final"><h3>答えを選ぼう</h3>
+<p style="margin:0 0 10px;font-size:15px;color:var(--sub)">${allOk?"ステップ3まで終わりました。選択肢を選んでください。":"先に自分で選んでもかまいません。迷ったらステップを進めましょう。"}</p>
+<div class="ch">${p.choices.map((c,j)=>`<button data-f="${j}" class="${s.fin===j?(j===p.ans?"good":"bad"):""}">${String.fromCharCode(65+j)}　${c}</button>`).join("")}</div>
+${s.fin==null?"":s.fin===p.ans?`<div class="done"><b class="ok">正解！</b>${metan(p.end)}${idx<P.length-1?`<button class="open" data-go="${P[idx+1].id}">次のパターン「${P[idx+1].name}」へ進む</button>`:`<b>全パターン完了です。おつかれさまでした。</b>`}</div>`:`<div class="fb bad">おしい！${allOk?"ステップの表をもう一度見直してみましょう。":"ステップを順に進めると、答えが見えてきます。"}</div>`}
+<button class="reset" data-r="1">この例題を最初からやり直す</button></div>
+<div class="pn">${idx?`<button data-go="${P[idx-1].id}">← ${P[idx-1].name}</button>`:"<span></span>"}${idx<P.length-1?`<button data-go="${P[idx+1].id}">${P[idx+1].name} →</button>`:""}</div>`;
+renderNav();
+}
+
+document.addEventListener("click",e=>{
+const b=e.target.closest("button");if(!b||b.disabled)return;
+if(b.dataset.go){document.getElementById("idx").open=false;cur=b.dataset.go;history.replaceState(null,"","#"+cur);render();scrollTo({top:document.querySelector("nav").offsetTop,behavior:"smooth"});return}
+const p=P.find(x=>x.id===cur),s=st(cur);
+if(b.dataset.s){const n=+b.dataset.s,j=+b.dataset.o,was=s.open;s.q[n]=j;if(j===p.steps[n-1].a&&s.open<n+1&&n<3)s.open=n+1;save();fresh=s.open>was?s.open:0;render();fresh=0;return}
+if(b.dataset.f){s.fin=+b.dataset.f;save();render();return}
+if(b.dataset.r){S[cur]={open:1,q:{},fin:null};save();render()}
+});
+addEventListener("hashchange",()=>{const f=P.find(p=>"#"+p.id===location.hash);if(f){cur=f.id;render()}});
+render();
+}
+</script>
+</body>
+</html>
