@@ -95,8 +95,9 @@ td.no{background:color-mix(in srgb,var(--ink) 18%,transparent)}
 .ok{color:var(--ok);font-weight:700}.ng{color:var(--ng);font-weight:700}
 .reset{margin-top:14px;min-height:44px;padding:6px 14px;border-radius:12px;border:2px solid var(--line);background:transparent;font-size:15px}
 footer{font-size:13px;color:var(--sub);text-align:center;padding:20px 16px 40px}
-@media(prefers-reduced-motion:no-preference){.step:not(.locked) .sbody{animation:in .35s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+@media(prefers-reduced-motion:no-preference){.step.new .sbody{animation:in .35s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
 .prt{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:12px 0 6px;font-size:15px}.prt a{min-height:44px;display:inline-flex;align-items:center;padding:6px 14px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font-weight:700;text-decoration:none}
+.first h3{font-size:18px;color:var(--pink)}.first .metan{margin:10px 0 0}.card.prob{margin-top:20px}.prob .metan{margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -110,7 +111,7 @@ footer{font-size:13px;color:var(--sub);text-align:center;padding:20px 16px 40px}
 <div><b>ステップ3　絞って確かめる</b>条件で消し、残ったケースで選択肢を確認します</div>
 </div>
 </div></header>
-<div class="wrap"><div class="prt"><b>印刷用テキスト（B4・5枚）</b><a href="SPI_suiron_print_kaisetsu.pdf" target="_blank">解説・解答つき（見直し用）</a><a href="SPI_suiron_print_mondai.pdf" target="_blank">問題のみ（書き込み用）</a></div></div>
+<div class="wrap"><div class="prt"><b>印刷用テキスト（B4・10枚）</b><a href="SPI_suiron_print_kaisetsu.pdf?v=3" target="_blank">解説・解答つき（見直し用）</a><a href="SPI_suiron_print_mondai.pdf?v=3" target="_blank">問題のみ（書き込み用）</a></div></div>
 <nav aria-label="パターン一覧"><div class="wrap" id="nav"></div></nav>
 <main><div class="wrap" id="app"></div></main>
 <footer>例題はこの教材のためのオリジナル問題です。キャラクター：四国めたん（VOICEVOX）</footer>
@@ -302,11 +303,34 @@ q:"アとイを合わせて考える必要はある？",o:["ある","ない（�
 end:"アだけで25歳とわかり、イだけではわかりません。答えは<b>「アだけでわかるが、イだけではわからない」</b>です。"}
 ];
 
+const POP={
+jun:"AとDは2人で1つのブロックです",
+ichi:"間に2人＝番号の差は3です",
+uchi:"反例が1つあれば「必ず」ではありません",
+taisen:"1試合＝2マスです",
+seigo:"ものさしを1本にそろえます",
+heikin:"平均を見たら、すぐ合計に",
+seisu:"両辺を10で割ります",
+wari:"増減した分だけで式を作ります",
+jouken:"ア→イ→両方の順に考えます"
+};
+const LEAD={
+jun:"Bの3位を先に書きます。次に、AとDを2人1組にして、入る場所を探しましょう。",
+ichi:"Rの3番を先に書きます。PとQは番号の差が3になるので、置き方は4通りだけです。",
+uchi:"サラダは1個か2個しかありません。それぞれの場合で、おにぎりとパンの組を全部書き出しましょう。",
+taisen:"対戦表に、わかっている勝ち負けを書きます。空いたマスは「A対D」と「B対D」の2試合だけです。",
+seigo:"P、Q、Rの発言を、すべて「赤玉が何個か」に言いかえます。範囲を並べると、答えが見えてきます。",
+heikin:"70点×3人、65点×2人で、2つの合計を出します。合計が出れば、あとは引き算と割り算だけです。",
+seisu:"代金の式を10で割ると、8り＋5み＝52です。りんごを1個、2個と順番に試してみましょう。",
+wari:"昨年の男子をx人とすると、女子は300−x人です。「増えた分」と「減った分」だけで式を作りましょう。",
+jouken:"まずアだけを見て、Rの年齢が1つに決まるかを確かめます。次に、アを忘れてイだけで考えましょう。"
+};
 const K="spi-suiron-v1";
 let S={};
 try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
 const st=id=>S[id]||(S[id]={open:1,q:{},fin:null});
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+let fresh=0;
 let cur=P.find(p=>"#"+p.id===location.hash)?.id||P[0].id;
 const nav=document.getElementById("nav"),app=document.getElementById("app");
 
@@ -321,7 +345,7 @@ const p=P.find(x=>x.id===cur),s=st(cur),idx=P.indexOf(p);
 const stepHtml=p.steps.map((x,i)=>{
  const n=i+1,open=n<=s.open,ans=s.q[n];
  if(!open)return `<section class="step locked"><div class="shead"><span class="num">ステップ${n}</span><h3>${x.t}</h3></div><div class="sbody"><button class="open" disabled>ステップ${n-1}の確認クイズに正解すると開きます</button></div></section>`;
- return `<section class="step"><div class="shead"><span class="num">ステップ${n}</span><h3>${x.t}</h3></div><div class="sbody">
+ return `<section class="step${fresh===n?" new":""}"><div class="shead"><span class="num">ステップ${n}</span><h3>${x.t}</h3></div><div class="sbody">
  <span class="pop">${x.pop}</span>${x.b}
  <div class="check"><p>${x.q}</p><div class="ch">${x.o.map((o,j)=>`<button data-s="${n}" data-o="${j}" class="${ans===j?(j===x.a?"good":"bad"):""}">${o}</button>`).join("")}</div>
  <div class="fb ${ans==null?"":ans===x.a?"good":"bad"}" aria-live="polite">${ans==null?"":ans===x.a?"正解！ "+x.ok:"もう一度！ "+x.ng}</div></div></div></section>`}).join("");
@@ -329,9 +353,10 @@ const allOk=p.steps.every((x,i)=>s.q[i+1]===x.a);
 app.innerHTML=`<div class="ptitle"><h2>パターン${idx+1}　${p.name}</h2><span>${p.tag}</span></div>
 <p class="sign">見分け方：${p.sign}</p>
 <div class="grid">
-<div class="card prob"><h3>例題</h3>${p.prob}</div>
-<div><div class="imp"><h3>【重要】解法ポイント</h3><ol>${p.imp.map(x=>`<li>${x}</li>`).join("")}</ol></div>${metan(p.intro)}</div>
+<div class="card first"><h3>はじめの説明</h3>${metan(p.intro)}</div>
+<div class="imp"><h3>【重要】解法ポイント</h3><ol>${p.imp.map(x=>`<li>${x}</li>`).join("")}</ol></div>
 </div>
+<div class="card prob"><h3>【例題】</h3><div class="grid"><div>${p.prob}</div><div><span class="pop">ポイント　${POP[p.id]}</span>${metan(LEAD[p.id])}</div></div></div>
 <div class="steps">${stepHtml}</div>
 <div class="card final"><h3>答えを選ぼう</h3>
 <p style="margin:0 0 10px;font-size:15px;color:var(--sub)">${allOk?"ステップ3まで終わりました。選択肢を選んでください。":"先に自分で選んでもかまいません。迷ったらステップを進めましょう。"}</p>
@@ -345,7 +370,7 @@ document.addEventListener("click",e=>{
 const b=e.target.closest("button");if(!b||b.disabled)return;
 if(b.dataset.go){cur=b.dataset.go;history.replaceState(null,"","#"+cur);render();scrollTo({top:document.querySelector("nav").offsetTop,behavior:"smooth"});return}
 const p=P.find(x=>x.id===cur),s=st(cur);
-if(b.dataset.s){const n=+b.dataset.s,j=+b.dataset.o;s.q[n]=j;if(j===p.steps[n-1].a&&s.open<n+1&&n<3)s.open=n+1;save();render();return}
+if(b.dataset.s){const n=+b.dataset.s,j=+b.dataset.o,was=s.open;s.q[n]=j;if(j===p.steps[n-1].a&&s.open<n+1&&n<3)s.open=n+1;save();fresh=s.open>was?s.open:0;render();fresh=0;return}
 if(b.dataset.f){s.fin=+b.dataset.f;save();render();return}
 if(b.dataset.r){S[cur]={open:1,q:{},fin:null};save();render()}
 });

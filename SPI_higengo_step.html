@@ -111,6 +111,7 @@ caption{text-align:left;font-size:14px;font-weight:700;color:var(--sub)}
 .idx .ck{color:var(--ok);margin-left:4px}
 .prt{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:10px 0;font-size:15px}.prt a{min-height:44px;display:inline-flex;align-items:center;padding:6px 14px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font-weight:700;text-decoration:none}
 .pn{display:flex;justify-content:space-between;gap:10px;margin-top:20px}.pn button{min-height:44px;padding:6px 14px;border-radius:12px;border:2px solid var(--line);background:var(--panel);font-weight:700;font-size:15px}
+.first h3{font-size:18px;color:var(--pink)}.first .metan{margin:10px 0 0}.card.prob{margin-top:20px}.prob .metan{margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -125,7 +126,7 @@ caption{text-align:left;font-size:14px;font-weight:700;color:var(--sub)}
 </div>
 </div></header>
 <div class="wrap"><details class="idx" id="idx"><summary>20パターンの一覧から選ぶ<span id="cnt"></span></summary><div id="list"></div></details>
-<div class="prt"><b>印刷用テキスト（B4・10枚）</b><a href="SPI_higengo_print_kaisetsu.pdf" target="_blank">解説・解答つき（見直し用）</a><a href="SPI_higengo_print_mondai.pdf" target="_blank">問題のみ（書き込み用）</a></div></div>
+<div class="prt"><b>印刷用テキスト（B4・20枚）</b><a href="SPI_higengo_print_kaisetsu.pdf?v=3" target="_blank">解説・解答つき（見直し用）</a><a href="SPI_higengo_print_mondai.pdf?v=3" target="_blank">問題のみ（書き込み用）</a></div></div>
 <nav aria-label="パターン一覧"><div class="wrap" id="nav"></div></nav>
 <main><div class="wrap" id="app"></div></main>
 <footer>例題はこの教材のためのオリジナル問題です。キャラクター：四国めたん（VOICEVOX）</footer>
@@ -428,6 +429,50 @@ q:"イでは、最後のQに1と1が入る。Tは？",o:["0","1"],a:1,ok:"よく
 end:"答えは<b>イだけ</b>です。最後の装置がQなので、S₃が0なら必ずT＝0になります。出口から逆に見ると、調べる手間を減らせます。"},
 ];
 
+const POP={
+zuhyo:"「の」は、かけ算に直します",
+shugo:"重なりは1回だけ数えます",
+junretsu:"偶数は一の位で決まります",
+kumi:"「少なくとも」は反対から攻めます",
+kakuritsu:"場面は2つあります",
+waribiki:"人数を2つに分けましょう",
+soneki:"割引は「定価」に対して行います",
+bunkatsu:"金額が不明なら、全体を1にします",
+shigoto:"12と24の最小公倍数を使います",
+hayasa:"分は「時間」に直してから計算します",
+oitsuki:"同じ向きは、速さの差です",
+wariai:"全体を100人と考えます",
+seisan:"まず1人分の負担額を出します",
+shiryo:"例外の条件に印をつけます",
+chobun:"本文より先に、設問を読みます",
+seisuu:"「あといくつ」で考えます",
+ryoiki:"斜めの線が、合計の条件です",
+nagare:"進めばかけ算、合流は足し算です",
+fn:"1年ずつ順番に計算します",
+sochi:"線の上に0か1を書き込みます"
+};
+const LEAD={
+zuhyo:"使うのは「バス」の行と表2だけです。支店ごとの20％や35％を、会社全体に対する割合に直してから足しましょう。",
+shugo:"犬の70人と猫の55人には、両方飼っている20人がどちらにも入っています。その重なりを1回分引くところから始めましょう。",
+junretsu:"偶数になるかどうかは、一の位で決まります。一の位に2か4を置いてから、百の位、十の位の順に考えましょう。",
+kumi:"「男性が少なくとも1人」の反対は「3人とも女性」です。全体の選び方から、その場合だけを引きましょう。",
+kakuritsu:"「Pだけ当たる」と「Qだけ当たる」の2つの場面があります。別々に計算して、最後に足しましょう。",
+waribiki:"50人全員が割引になるわけではありません。はじめの30人と、残りの20人に分けて計算しましょう。",
+soneki:"仕入れ値をx円とおくと、定価は1.3x円、売値はその0.9倍です。売値と仕入れ値の差が340円になります。",
+bunkatsu:"総額を1とおきます。2回目の3/8は「残額の」3/8なので、先に残額を出してからかけ算をしましょう。",
+shigoto:"全体の仕事量を24とおくと、1日にPは2、Qは1進みます。Pが1人で進めた3日分を、先に引きましょう。",
+hayasa:"行きの45分を「時間」に直すところから始めます。行きの速さがわかれば、帰りの速さと時間も順に出せます。",
+oitsuki:"兄が出発するとき、弟はもう15分歩いています。その距離を出して、2人の速さの差で割りましょう。",
+wariai:"社員を100人とすると、男性は40人、女性は60人です。自転車で通勤する人数をそれぞれ出してみましょう。",
+seisan:"まだ払っていないRも、負担する1人として数えます。合計を3人で割って、1人分を出しましょう。",
+shiryo:"ア、イ、ウを1つずつ確かめます。「会員か」「曜日」「部屋」「時間」をメモしてから、料金を計算しましょう。",
+chobun:"聞かれているのは2024年度の割合です。2024年度の全体の冊数は書かれていないので、先に計算しましょう。",
+seisuu:"6で割っても8で割っても、「あと2」あれば割り切れます。2を足すと公倍数になる、と考えましょう。",
+ryoiki:"金額が最も高くなる候補は、右上にある点ロと点ハです。座標を読み取って、金額を比べましょう。",
+nagare:"まずRに集まる商品の数を式にします。それに比率cをかけると、Sの式になります。",
+fn:"f(0)は1000です。n＝1、2、3の順に式へ入れて、1年ずつ月会費を求めていきましょう。",
+sochi:"1つ目のQ、P、最後のQの順に信号を書き込みます。ア、イ、ウの3回、同じ手順をくり返しましょう。"
+};
 const K="spi-higengo-v1";
 let S={};
 try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
@@ -459,9 +504,10 @@ const allOk=p.steps.every((x,i)=>s.q[i+1]===x.a);
 app.innerHTML=`<div class="ptitle"><h2>パターン${idx+1}　${p.name}</h2><span>${p.tag}</span></div>
 <p class="sign">見分け方：${p.sign}</p>
 <div class="grid">
-<div class="card prob"><h3>例題</h3>${p.prob}</div>
-<div><div class="imp"><h3>【重要】解法ポイント</h3><ol>${p.imp.map(x=>`<li>${x}</li>`).join("")}</ol></div>${metan(p.intro)}</div>
+<div class="card first"><h3>はじめの説明</h3>${metan(p.intro)}</div>
+<div class="imp"><h3>【重要】解法ポイント</h3><ol>${p.imp.map(x=>`<li>${x}</li>`).join("")}</ol></div>
 </div>
+<div class="card prob"><h3>【例題】</h3><div class="grid"><div>${p.prob}</div><div><span class="pop">ポイント　${POP[p.id]}</span>${metan(LEAD[p.id])}</div></div></div>
 <div class="steps">${stepHtml}</div>
 <div class="card final"><h3>答えを選ぼう</h3>
 <p style="margin:0 0 10px;font-size:15px;color:var(--sub)">${allOk?"ステップ3まで終わりました。選択肢を選んでください。":"先に自分で選んでもかまいません。迷ったらステップを進めましょう。"}</p>
