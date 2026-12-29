@@ -2,13 +2,24 @@
 (()=>{
 const M=window.SPI_MOVIE, page=location.pathname.split("/").pop().replace(/\.html$/,"");
 const D=M&&M.pages[page]; if(!D)return;
-const label0=document.querySelector(".clabel.ex"); if(!label0)return;
+/* D.ex: 例題欄のないページは最初の解説ボックスのidで指定。D.blocks: ページに解説がない場合は台本側で持つ */
+const first=D.ex&&document.getElementById(D.ex);
+const label0=D.blocks?document.querySelector(".summary-grid"):first||document.querySelector(".clabel.ex"); if(!label0)return;
 /* 最初の例題を読み取る */
-const prob=[],exps=[];
+let prob=[],exps=[],anchor=null;
+if(D.blocks){
+ const mk=(h,c)=>{const e=document.createElement("div");e.className=c;e.innerHTML=h;return e};
+ prob=[mk(D.prob,"q-text")];exps=D.blocks.map(h=>mk(h,"exp-box"));
+}else if(first){
+ const q0=D.ex.startsWith("exA")?first.closest(".card").querySelector(".q-text"):first.previousElementSibling;
+ prob=[q0];anchor=q0;
+ exps=[...first.parentNode.children].filter(n=>n.id.startsWith(D.ex.slice(0,-1))&&n.matches(".exp-box"));
+}else{
 for(let n=label0.nextElementSibling;n&&!n.classList.contains("clabel")&&!n.classList.contains("prob-divider");n=n.nextElementSibling){
  if(n.matches(".exp-box"))exps.push(n);
  else if(n.querySelector(".exp-box"))exps.push(...n.querySelectorAll(".exp-box"));
  else if(!exps.length&&!n.matches(".reveal-btn")&&!n.querySelector("button"))prob.push(n);
+}
 }
 const copy=n=>{const c=n.cloneNode(true);c.removeAttribute("id");c.querySelectorAll("[id]").forEach(x=>x.removeAttribute("id"));c.classList.add("mvshow");return c.outerHTML};
 const groups=D.g||(exps.length===3?[[0],[1],[2]]:exps.length===4?[[0],[1],[2,3]]:[[0,1],[2],[3,4]]);
@@ -17,7 +28,7 @@ const DIR=M.dir, HAS_VOICE=M.voice;
 const p={name:D.name||label0.textContent.trim(),prob:prob.map(copy).join(""),answer:D.answer,
  steps:D.q.map((x,k)=>({t:x[0],q:x[1],o:x[2],a:x[3],ok:x[4],ng:x[5],b:groups[k].map(j=>copy(exps[j])).join("")}))};
 const open0=document.createElement("button");open0.className="mvbtn";open0.dataset.movie=page;open0.textContent="▶ 動画で解説を見る（四国めたん）";
-label0.after(open0);
+if(anchor)anchor.before(open0);else if(D.blocks)label0.before(open0);else label0.after(open0);
 const css=`
 dialog.mv{--bg:#fffafc;--ink:#2a1f24;--panel:#fff;--pink:#e4417e;--line:#eed3de;--pinkbg:#fde7ef;--teal:#0d9478;line-height:1.8;font-family:"Noto Sans JP",sans-serif}
 .mvbtn{--pink:#e4417e;cursor:pointer}
