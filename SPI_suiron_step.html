@@ -53,9 +53,7 @@ main{padding:22px 0 60px}
 .imp li{margin:6px 0}
 .imp li b{background:#fff;padding:0 4px;border-radius:4px}
 .metan{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin:16px 0}
-.face{display:block;width:150px;height:auto;border-radius:14px;border:3px solid var(--pink);background:#fff}
 .bub{position:relative;background:var(--panel);border:2px solid var(--pink);border-radius:16px;padding:10px 14px;align-self:stretch}
-.bub::before{content:"";position:absolute;left:60px;top:-10px;border:8px solid transparent;border-bottom-color:var(--pink);border-top:0}
 .bub .nm{font-size:13px;font-weight:700;color:var(--pink);display:block}
 .steps{display:grid;gap:14px;margin-top:20px}
 .step{background:var(--panel);border:2px solid var(--line);border-radius:18px;overflow:hidden}
@@ -114,7 +112,7 @@ footer{font-size:13px;color:var(--sub);text-align:center;padding:20px 16px 40px}
 <div class="wrap"><div class="prt"><b>印刷用テキスト（B4・10枚）</b><a href="SPI_suiron_print_kaisetsu.pdf?v=3" target="_blank">解説・解答つき（見直し用）</a><a href="SPI_suiron_print_mondai.pdf?v=3" target="_blank">問題のみ（書き込み用）</a></div></div>
 <nav aria-label="パターン一覧"><div class="wrap" id="nav"></div></nav>
 <main><div class="wrap" id="app"></div></main>
-<footer>例題はこの教材のためのオリジナル問題です。キャラクター：四国めたん（VOICEVOX）</footer>
+<footer>例題はこの教材のためのオリジナル問題です。音声：VOICEVOX:四国めたん</footer>
 
 <script>
 {
@@ -325,6 +323,7 @@ seisu:"代金の式を10で割ると、8り＋5み＝52です。りんごを1個
 wari:"昨年の男子をx人とすると、女子は300−x人です。「増えた分」と「減った分」だけで式を作りましょう。",
 jouken:"まずアだけを見て、Rの年齢が1つに決まるかを確かめます。次に、アを忘れてイだけで考えましょう。"
 };
+window.SUIRON_P=P;
 const K="spi-suiron-v1";
 let S={};
 try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
@@ -338,7 +337,7 @@ function renderNav(){
 nav.innerHTML=P.map((p,i)=>`<button data-go="${p.id}" aria-current="${p.id===cur}">${i+1}. ${p.name}${S[p.id]?.fin===p.ans?'<span class="ck">✓</span>':""}</button>`).join("");
 nav.querySelector('[aria-current=true]')?.scrollIntoView({block:"nearest",inline:"nearest"});
 }
-function metan(t){return `<div class="metan"><img class="face" src="sera-open.jpg" alt="セラ先生" width="150" height="150"><div class="bub"><span class="nm">四国めたん</span>${t}</div></div>`}
+function metan(t){return `<div class="metan"><div class="bub"><span class="nm">四国めたん</span>${t}</div></div>`}
 
 function render(){
 const p=P.find(x=>x.id===cur),s=st(cur),idx=P.indexOf(p);
@@ -356,7 +355,7 @@ app.innerHTML=`<div class="ptitle"><h2>パターン${idx+1}　${p.name}</h2><spa
 <div class="card first"><h3>はじめの説明</h3>${metan(p.intro)}</div>
 <div class="imp"><h3>【重要】解法ポイント</h3><ol>${p.imp.map(x=>`<li>${x}</li>`).join("")}</ol></div>
 </div>
-<div class="card prob"><h3>【例題】</h3><div class="grid"><div>${p.prob}</div><div><span class="pop">ポイント　${POP[p.id]}</span>${metan(LEAD[p.id])}</div></div></div>
+<div class="card prob"><h3>【例題】</h3><button class="mvbtn" data-movie="${p.id}">▶ 動画で解説を見る（四国めたん）</button><div class="grid"><div>${p.prob}</div><div><span class="pop">ポイント　${POP[p.id]}</span>${metan(LEAD[p.id])}</div></div></div>
 <div class="steps">${stepHtml}</div>
 <div class="card final"><h3>答えを選ぼう</h3>
 <p style="margin:0 0 10px;font-size:15px;color:var(--sub)">${allOk?"ステップ3まで終わりました。選択肢を選んでください。":"先に自分で選んでもかまいません。迷ったらステップを進めましょう。"}</p>
@@ -378,5 +377,6 @@ addEventListener("hashchange",()=>{const f=P.find(p=>"#"+p.id===location.hash);i
 render();
 }
 </script>
+<script src="SPI_suiron_movie.js"></script>
 </body>
 </html>
